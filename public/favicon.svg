@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- bolsa de EcoZona (negra, como el logo): asa, cuerpo y sonrisa -->
+  <path d="M186 168 v-28 a70 70 0 0 1 140 0 v28" fill="none" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M120 168 H392 L414 470 Q415 482 403 482 H109 Q97 482 98 470 Z" fill="#1A1A1A"/>
+  <ellipse cx="226" cy="262" rx="17" ry="20" fill="#fff"/>
+  <ellipse cx="292" cy="290" rx="16" ry="19" fill="#fff"/>
+  <path d="M168 316 C 190 396, 292 414, 346 366" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>
+</svg>
