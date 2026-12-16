@@ -1,13 +1,19 @@
 import styled, { css, keyframes } from "styled-components";
 import { theme } from "./Theme";
 import { AffixInput } from "./components/Form.styles";
+import { FilterChip, FilterChipActive } from "./components/Filterpills.styles";
 
 const { colors, radius, media } = theme;
 
-/* ── Tienda para clientes (inventario y carrito públicos) ──
-   Pensada para el cliente final: más aire, fotos grandes y un solo
-   botón rojo por pantalla. Desktop 1440 / móvil 390.
-   Campos y modales salen de Form.styles y Modal.styles. */
+/* ── Tienda para clientes (catálogo, carrito, entrega) ──
+   Colores del tema (los del logo): negro #1A1A1A para la tinta y las
+   piezas oscuras, grises claros de fondo y el rojo EcoZona solo para las
+   acciones (pagar, contadores) y la marca de la sucursal en los anillos.
+   Desktop 1440 / móvil 390. Campos y modales salen de Form.styles y
+   Modal.styles. */
+
+
+export const shopFont = `"Bricolage Grotesque", "Poppins", sans-serif`;
 
 const pulse = keyframes`
   0%, 100% { box-shadow: 0 0 0 4px ${colors.warningBg}; }
@@ -38,7 +44,7 @@ const pressable = css`
 const card = css`
   background: ${colors.surface};
   border: 1px solid ${colors.divider};
-  border-radius: 20px;
+  border-radius: 18px;
 `;
 
 /* =========================================================
@@ -50,7 +56,8 @@ export const StorePage = styled.div`
   min-height: 100dvh;
   background: ${colors.background};
   color: ${colors.text};
-  padding-bottom: ${({ $withBar }) => ($withBar ? "120px" : "40px")};
+  font-family: ${shopFont};
+  padding-bottom: ${({ $withBar }) => ($withBar ? "120px" : "48px")};
 
   ${media.tablet} {
     padding-bottom: ${({ $withBar }) => ($withBar ? "110px" : "28px")};
@@ -58,17 +65,17 @@ export const StorePage = styled.div`
 `;
 
 export const StoreMain = styled.main`
-  max-width: 1440px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 24px 40px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
 
   ${media.tablet} {
-    padding: 4px 12px;
-    gap: 12px;
+    padding: 4px 16px;
+    gap: 14px;
   }
 `;
 
@@ -84,18 +91,18 @@ export const StoreHeader = styled.header`
   height: 72px;
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 0 40px;
+  gap: 20px;
+  padding: 0 max(40px, calc((100% - 1360px) / 2 + 40px));
   background: ${colors.surface};
   border-bottom: 1px solid ${colors.divider};
 
   ${media.tablet} {
     position: static;
     height: auto;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 12px;
-    padding: 14px 16px 6px;
+    /* logo a la izquierda, sucursal y cuenta a la derecha; buscador abajo */
+    flex-wrap: wrap;
+    gap: 12px 8px;
+    padding: 14px 16px 8px;
     background: ${colors.background};
     border-bottom: none;
     ${({ $hideMobile }) => $hideMobile && "display: none;"}
@@ -104,15 +111,24 @@ export const StoreHeader = styled.header`
 
 export const Brand = styled.button`
   ${pressable}
+  justify-self: start;
   padding: 0;
   border: none;
   background: none;
-  font-size: 20px;
-  letter-spacing: -0.03em;
+  font-size: 23px;
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: -0.035em;
   color: ${colors.text};
 
+  ${media.tablet} {
+    margin-right: auto;
+  }
+
+  /* "Eco" en rojo de marca, "Zona" en negro, como el logo */
   b {
-    font-style: italic;
+    font-weight: 800;
+    color: ${colors.primary};
   }
 `;
 
@@ -120,19 +136,35 @@ export const StoreChip = styled.span`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
+  height: 32px;
   padding: 0 12px;
   border-radius: ${radius.pill};
   background: ${colors.background};
-  font-size: 12.5px;
-  color: ${colors.textSecondary};
+  font-size: 13px;
+  font-weight: 600;
+  color: ${colors.text};
   white-space: nowrap;
+  border: 1px solid transparent;
+  font-family: inherit;
+
+  svg {
+    color: ${colors.textSecondary};
+  }
+
+  ${({ $clickable }) =>
+    $clickable &&
+    css`
+      ${pressable}
+      &:hover {
+        border-color: ${colors.border};
+      }
+    `}
 
   ${media.tablet} {
     justify-self: end;
-    height: 28px;
+    height: 30px;
     padding: 0 10px;
-    font-size: 12px;
+    font-size: 12.5px;
     background: ${colors.surface};
   }
 `;
@@ -144,13 +176,13 @@ export const StoreSearch = styled.label`
   height: 46px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 8px 0 18px;
+  gap: 8px;
+  padding: 0 6px 0 20px;
   box-sizing: border-box;
-  border: 1px solid ${colors.border};
+  border: 1.5px solid ${colors.divider};
   border-radius: ${radius.pill};
-  background: ${colors.surfaceHover};
-  color: ${colors.textDisabled};
+  background: ${colors.background};
+  color: ${colors.textSecondary};
   cursor: text;
   transition: border-color 0.15s, background 0.15s;
 
@@ -167,11 +199,22 @@ export const StoreSearch = styled.label`
     outline: none;
     background: transparent;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 15px;
     color: ${colors.text};
 
     &::placeholder {
       color: ${colors.textDisabled};
+    }
+
+    /* type="search": el navegador agrega su propia ✕; ya está SearchClear */
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+    &::-ms-clear {
+      display: none;
     }
   }
 
@@ -264,9 +307,10 @@ export const PageHeadMain = styled.div`
 
 export const PageTitle = styled.h1`
   margin: 0;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 30px;
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: -0.03em;
 `;
 
 export const PageSubtitle = styled.span`
@@ -335,8 +379,8 @@ export const CartTopTitle = styled.div`
 
 export const ProductGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
 
   ${media.tablet} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -344,14 +388,34 @@ export const ProductGrid = styled.div`
   }
 `;
 
+/* Tarjeta de producto: foto, nombre, precio y botón juntos, separada de las demás */
 export const ProductCard = styled.article`
   ${card}
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 8px 8px 10px;
+  gap: 8px;
   min-width: 0;
-  ${({ $soldOut }) => $soldOut && "opacity: 0.72;"}
+  padding: 10px 10px 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    border-color: ${colors.border};
+    box-shadow: 0 6px 18px ${colors.shadow};
+  }
+
+  ${media.tablet} {
+    padding: 8px 8px 10px;
+    border-radius: 16px;
+  }
+
+  ${({ $soldOut }) =>
+    $soldOut &&
+    css`
+      img {
+        filter: grayscale(1);
+        opacity: 0.6;
+      }
+    `}
 `;
 
 /* Foto: abre el detalle del producto */
@@ -359,72 +423,99 @@ export const PhotoButton = styled.button`
   ${pressable}
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.86;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 2px;
   padding: 0;
   border: none;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   background: ${colors.imagePlaceholder};
   color: ${colors.textDisabled};
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: ${({ $zoom }) => ($zoom ? "zoom-in" : "default")};
+
+  &:disabled {
+    cursor: default;
+  }
+  &:focus-visible {
+    outline: 2px solid ${colors.primary};
+    outline-offset: 2px;
+  }
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    mix-blend-mode: multiply; /* el fondo blanco de la foto se funde con el gris */
+    transition: transform 0.25s ease;
+  }
+  /* con mouse, la foto se acerca un poco: avisa que se puede abrir */
+  @media (hover: hover) {
+    &:hover:not(:disabled) img {
+      transform: scale(1.04);
+    }
+  }
+
+  ${media.tablet} {
+    border-radius: 10px;
   }
 `;
 
 /* "Últimas unidades" (ámbar) / "Agotado" (oscuro) sobre la foto */
 export const StockBadge = styled.span`
   position: absolute;
-  left: 8px;
-  top: 8px;
-  height: 24px;
-  padding: 0 10px;
+  left: 10px;
+  bottom: 10px;
+  height: 26px;
+  padding: 0 11px;
   border-radius: ${radius.pill};
   display: inline-flex;
   align-items: center;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   ${({ $tone }) =>
     $tone === "out"
       ? css`
-          background: ${colors.sidebarBg};
-          color: ${colors.onAccent};
+          background: ${colors.text};
+          color: ${colors.surface};
         `
       : css`
-          background: ${colors.warningBg};
-          color: ${colors.warningStrong || "#8A5A00"};
+          background: ${colors.surface};
+          color: ${colors.text};
+          box-shadow: inset 0 0 0 1.5px ${colors.text};
         `}
 `;
 
 export const ProductName = styled.span`
   padding: 0 4px;
-  min-height: 2.6em;
-  font-size: 13.5px;
+  min-height: 2.7em;
+  font-size: 14.5px;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.35;
+  color: ${colors.text};
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 
   ${media.tablet} {
-    font-size: 13px;
+    font-size: 13.5px;
   }
 `;
 
 export const ProductPrice = styled.strong`
   margin-top: auto;
   padding: 0 4px;
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 
   ${media.tablet} {
-    font-size: 17px;
+    font-size: 18px;
   }
 `;
 
@@ -440,11 +531,11 @@ export const AddButton = styled.button`
   ${pressable}
   ${addHeight}
   width: 100%;
-  border: 1px solid ${colors.border};
+  border: 1.5px solid ${colors.text};
   border-radius: ${radius.pill};
-  background: ${colors.surface};
+  background: transparent;
   color: ${colors.text};
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -452,10 +543,15 @@ export const AddButton = styled.button`
   gap: 6px;
 
   &:hover:not(:disabled) {
-    border-color: ${colors.text};
+    background: ${colors.text};
+    color: ${colors.surface};
+  }
+  &:focus-visible {
+    outline: 2px solid ${colors.primary};
+    outline-offset: 2px;
   }
   &:disabled {
-    background: ${colors.background};
+    border-color: ${colors.border};
     color: ${colors.textDisabled};
   }
 `;
@@ -498,18 +594,17 @@ export const CardStepButton = styled.button`
 /* Esqueleto mientras cargan los productos */
 export const SkeletonCard = styled.div`
   ${card}
-  height: 300px;
-  background: linear-gradient(90deg, ${colors.surface} 0%, ${colors.surfaceHover} 50%, ${colors.surface} 100%);
-
-  ${media.tablet} {
-    height: 260px;
-  }
+  aspect-ratio: 1 / 1.5;
+  background:
+    linear-gradient(${colors.imagePlaceholder}, ${colors.imagePlaceholder}) 10px 10px / calc(100% - 20px) 62% no-repeat,
+    ${colors.surface};
 `;
 
 /* Sin resultados / carrito vacío */
 export const EmptyBlock = styled.div`
-  ${card}
-  padding: 48px 20px;
+  padding: 56px 20px;
+  border: 1.5px dashed ${colors.border};
+  border-radius: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -520,19 +615,20 @@ export const EmptyBlock = styled.div`
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: ${colors.background};
-    color: ${colors.textSecondary};
+    background: ${colors.imagePlaceholder};
+    color: ${colors.text};
     display: flex;
     align-items: center;
     justify-content: center;
   }
   strong {
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 700;
   }
   p {
     margin: 0;
-    font-size: 13.5px;
+    max-width: 40ch;
+    font-size: 14px;
     color: ${colors.textSecondary};
   }
 `;
@@ -547,21 +643,25 @@ export const FloatingCart = styled.button`
   transform: translateX(-50%);
   width: 520px;
   max-width: calc(100% - 32px);
-  height: 60px;
+  height: 64px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 8px 0 18px;
+  padding: 0 8px 0 20px;
   box-sizing: border-box;
   border: none;
   border-radius: ${radius.pill};
-  background: ${colors.sidebarBg};
-  color: ${colors.onAccent};
-  box-shadow: 0 14px 34px ${colors.shadowStrong};
+  background: ${colors.text};
+  color: ${colors.surface};
+  box-shadow: 0 16px 36px ${colors.shadowStrong};
   text-align: left;
 
   &:active:not(:disabled) {
     transform: translateX(-50%) scale(0.98);
+  }
+  &:focus-visible {
+    outline: 3px solid ${colors.primary};
+    outline-offset: 3px;
   }
 
   ${media.tablet} {
@@ -582,23 +682,25 @@ export const FloatingText = styled.span`
   margin-left: 6px;
 
   small {
-    font-size: 12px;
-    opacity: 0.65;
+    font-size: 12.5px;
+    color: ${colors.sidebarTextMuted};
   }
   strong {
-    font-size: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 `;
 
 export const FloatingAction = styled.span`
-  height: 44px;
-  padding: 0 22px;
+  height: 48px;
+  padding: 0 24px;
   border-radius: ${radius.pill};
   background: ${colors.primary};
   display: flex;
   align-items: center;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 `;
 
@@ -644,15 +746,14 @@ export const StickyColumn = styled(Column)`
 
 export const CartLine = styled.div`
   ${card}
-  border-radius: 18px;
   display: flex;
-  gap: 12px;
+  gap: 14px;
   padding: 12px;
 `;
 
 export const LinePhoto = styled.span`
-  width: 84px;
-  height: 84px;
+  width: 88px;
+  height: 88px;
   flex-shrink: 0;
   border-radius: 14px;
   overflow: hidden;
@@ -666,11 +767,12 @@ export const LinePhoto = styled.span`
     width: 100%;
     height: 100%;
     object-fit: cover;
+    mix-blend-mode: multiply;
   }
 
   ${media.tablet} {
-    width: 72px;
-    height: 72px;
+    width: 76px;
+    height: 76px;
   }
 `;
 
@@ -758,11 +860,13 @@ export const LinePrice = styled.div`
   text-align: right;
 
   strong {
-    font-size: 15px;
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
   small {
     display: block;
-    font-size: 11.5px;
+    font-size: 12px;
     color: ${colors.textSecondary};
   }
 `;
@@ -792,8 +896,8 @@ export const RoundIcon = styled.span`
   height: 40px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: ${colors.tealBg};
-  color: ${colors.teal};
+  background: ${colors.imagePlaceholder};
+  color: ${colors.text};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -804,17 +908,23 @@ export const Panel = styled.section`
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 18px;
+  padding: 20px;
+
+  ${media.tablet} {
+    padding: 16px;
+  }
 `;
 
 export const PanelHead = styled.div`
   h2 {
     margin: 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: 700;
+    font-stretch: 88%;
+    letter-spacing: -0.02em;
   }
   span {
-    font-size: 12.5px;
+    font-size: 13px;
     color: ${colors.textSecondary};
   }
 `;
@@ -843,8 +953,9 @@ export const SumRow = styled.div`
   color: ${colors.textSecondary};
 
   span:last-child {
-    color: ${({ $accent }) => ($accent ? colors.teal : colors.text)};
-    font-weight: ${({ $accent }) => ($accent ? 600 : 400)};
+    color: ${colors.text};
+    font-weight: ${({ $accent }) => ($accent ? 600 : 500)};
+    font-variant-numeric: tabular-nums;
   }
 `;
 
@@ -863,8 +974,11 @@ export const SumTotal = styled.div`
     font-weight: 600;
   }
   strong {
-    font-size: 24px;
+    font-size: 30px;
     font-weight: 700;
+    font-stretch: 85%;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
   }
 `;
 
@@ -961,9 +1075,11 @@ export const PayBarTotal = styled.span`
     color: ${colors.textSecondary};
   }
   strong {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
+    font-stretch: 85%;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 `;
 
@@ -1105,35 +1221,47 @@ export const TextLink = styled.button`
    ========================================================= */
 
 export const DoneWrap = styled.div`
-  min-height: 100dvh;
+  /* compacto: va debajo del encabezado de la tienda, así que no ocupa toda la
+     pantalla; los botones quedan justo después del resumen, a la vista */
   box-sizing: border-box;
-  max-width: 440px;
+  width: 100%;
+  max-width: 460px;
   margin: 0 auto;
-  padding: 60px 20px calc(28px + env(safe-area-inset-bottom));
+  padding: 24px 0 calc(16px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   text-align: center;
 
   ${media.tablet} {
-    padding-top: 40px;
+    padding-top: 8px;
+    gap: 14px;
   }
 `;
 
 export const DoneIcon = styled.span`
-  width: 84px;
-  height: 84px;
-  margin-top: 20px;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: ${colors.tealBg};
   color: ${colors.teal};
   display: flex;
   align-items: center;
   justify-content: center;
+
+  ${media.tablet} {
+    width: 56px;
+    height: 56px;
+  }
 `;
 
 export const DoneTitle = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
   h1 {
     margin: 0;
     font-size: 26px;
@@ -1143,6 +1271,12 @@ export const DoneTitle = styled.div`
   span {
     font-size: 14px;
     color: ${colors.textSecondary};
+  }
+
+  ${media.tablet} {
+    h1 {
+      font-size: 23px;
+    }
   }
 `;
 
@@ -1189,14 +1323,399 @@ export const DoneRow = styled.div`
   }
 `;
 
-export const DoneSpacer = styled.div`
-  flex: 1;
-  min-height: 12px;
+export const DoneTotal = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed ${colors.border};
+
+  span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  strong {
+    font-size: 19px;
+    font-weight: 700;
+  }
+`;
+
+/* en celulares angostos "Descargar recibo" → "Recibo" para que no se parta */
+export const DoneLong = styled.span`
+  @media (max-width: 359px) {
+    display: none;
+  }
+`;
+export const DoneShort = styled.span`
+  display: none;
+  @media (max-width: 359px) {
+    display: inline;
+  }
 `;
 
 export const DoneActions = styled.div`
   width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  /* "Seguir comprando" ocupa la fila entera; los otros dos van lado a lado */
+  & > :first-child,
+  & > :nth-child(2):last-child {
+    grid-column: 1 / -1;
+  }
+  button {
+    height: 50px;
+    font-size: 14.5px;
+  }
+`;
+
+/* =========================================================
+   SELECTOR DE SUCURSAL (ecommerce)
+   ========================================================= */
+
+export const LocationList = styled.div`
   display: flex;
   flex-direction: column;
+  gap: 8px;
+`;
+
+export const LocationOption = styled.button`
+  ${pressable}
+  width: 100%;
+  display: flex;
+  align-items: center;
   gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid ${({ $active }) => ($active ? colors.text : colors.border)};
+  border-radius: 16px;
+  background: ${({ $active }) => ($active ? colors.surfaceHover : colors.surface)};
+  color: ${colors.text};
+  text-align: left;
+
+  &:hover {
+    border-color: ${colors.text};
+  }
+
+  > span:first-child {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: ${colors.background};
+    color: ${colors.textSecondary};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+`;
+
+export const LocationText = styled.span`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  small {
+    font-size: 12.5px;
+    color: ${colors.textSecondary};
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+`;
+
+export const LocationDistance = styled.span`
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: ${colors.textSecondary};
+`;
+
+export const NearestButton = styled.button`
+  ${pressable}
+  height: 44px;
+  border: 1px dashed ${colors.border};
+  border-radius: ${radius.pill};
+  background: ${colors.surface};
+  color: ${colors.text};
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  &:hover:not(:disabled) {
+    border-color: ${colors.text};
+  }
+  &:disabled {
+    color: ${colors.textDisabled};
+  }
+`;
+
+/* =========================================================
+   ENTREGA (ecommerce): domicilio / retiro y mapa
+   ========================================================= */
+
+/* Selector de dos opciones: Envío a domicilio | Retiro en tienda */
+export const DeliveryToggle = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: ${radius.pill};
+  background: ${colors.background};
+`;
+
+export const DeliveryOption = styled.button`
+  ${pressable}
+  height: 42px;
+  border: none;
+  border-radius: ${radius.pill};
+  background: ${({ $active }) => ($active ? colors.text : "transparent")};
+  color: ${({ $active }) => ($active ? colors.surface : colors.textSecondary)};
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  &:hover:not(:disabled) {
+    color: ${({ $active }) => ($active ? colors.surface : colors.text)};
+  }
+`;
+
+/* Dirección elegida (o botón para elegirla) */
+export const DeliveryPoint = styled.button`
+  ${pressable}
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px ${({ $empty }) => ($empty ? "dashed" : "solid")} ${({ $invalid }) => ($invalid ? colors.error : colors.border)};
+  border-radius: 16px;
+  background: ${colors.surface};
+  color: ${colors.text};
+  text-align: left;
+
+  &:hover {
+    border-color: ${colors.text};
+  }
+
+  > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  small {
+    font-size: 12.5px;
+    color: ${colors.textSecondary};
+  }
+`;
+
+/* El mapa necesita un alto real: el contenedor de Leaflet va en absoluto
+   (inset 0) dentro de una caja con alto fijo. Con height:auto + 100% el
+   mapa medía 0 px en el celular. */
+export const MapBox = styled.div`
+  position: relative;
+  flex-shrink: 0;
+  height: min(56dvh, 460px);
+  margin: 0 24px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid ${colors.divider};
+  /* Leaflet maneja sus propios gestos (arrastrar, pellizcar) */
+  touch-action: none;
+
+  > div:first-child {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* móvil: el mapa ocupa lo que sobra de la hoja (92dvh) tras el título,
+     la leyenda y el pie (~320px), así "Confirmar" siempre queda a la vista */
+  ${media.tablet} {
+    height: clamp(220px, calc(92dvh - 320px), 520px);
+    margin: 0 12px;
+    border-radius: 16px;
+  }
+`;
+
+export const MapLocateButton = styled.button`
+  ${pressable}
+  position: absolute;
+  z-index: 500;
+  right: 12px;
+  bottom: 12px;
+  height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: ${radius.pill};
+  background: ${colors.surface};
+  color: ${colors.text};
+  box-shadow: 0 4px 14px ${colors.shadowStrong};
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+`;
+
+/* Leyenda de anillos bajo el mapa: ● hasta 5 km · Bs 10 */
+export const ZoneLegend = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 24px 0;
+  font-size: 12px;
+  color: ${colors.textSecondary};
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  b {
+    color: ${colors.text};
+    font-weight: 600;
+  }
+
+  ${media.tablet} {
+    padding: 10px 16px 0;
+  }
+`;
+
+export const MapFooter = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px 22px;
+
+  ${media.tablet} {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+`;
+
+/* Resultado de la cotización: ícono de estado + costo y distancia.
+   $tone: "ok" | "out" | "idle" */
+export const MapQuote = styled.div`
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: ${({ $tone }) =>
+    $tone === "ok" ? colors.successBg : $tone === "out" ? colors.errorBg : colors.background};
+
+  > span:first-child {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: ${colors.surface};
+    color: ${({ $tone }) =>
+      $tone === "ok" ? colors.success : $tone === "out" ? colors.error : colors.textSecondary};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  strong {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: ${({ $tone }) => ($tone === "out" ? colors.error : colors.text)};
+  }
+  small {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: ${colors.textSecondary};
+  }
+`;
+
+/* Botón del pie del mapa: compacto en desktop, ancho completo en móvil */
+export const MapConfirmButton = styled(PayButton)`
+  width: auto;
+  flex-shrink: 0;
+  height: 48px;
+  padding: 0 26px;
+  font-size: 15px;
+  white-space: nowrap;
+
+  ${media.tablet} {
+    width: 100%;
+    height: 52px;
+  }
+`;
+
+/* =========================================================
+   FILTROS DEL CATÁLOGO (sobre Filterpills, con la tinta de la tienda)
+   ========================================================= */
+
+const shopChips = css`
+  && {
+    height: 38px;
+    border: 1.5px solid ${colors.border};
+    background: transparent;
+    color: ${colors.text};
+    font-weight: 600;
+    animation: none;
+  }
+  &&:hover {
+    border-color: ${colors.text};
+  }
+  &&:focus-visible {
+    outline: 2px solid ${colors.primary};
+    outline-offset: 2px;
+  }
+  ${({ $on }) =>
+    $on &&
+    css`
+      && {
+        border-color: ${colors.text};
+        background: ${colors.text};
+        color: ${colors.surface};
+      }
+    `}
+`;
+
+export const ShopChip = styled(FilterChip)`
+  ${shopChips}
+`;
+
+export const ShopChipActive = styled(FilterChipActive)`
+  ${shopChips}
 `;

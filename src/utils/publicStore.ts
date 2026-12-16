@@ -89,3 +89,23 @@ export const base64ToFile = (base64: string, filename: string): File => {
   for (let i = 0; i < chars.length; i++) bytes[i] = chars.charCodeAt(i);
   return new File([bytes], filename, { type: "image/png" });
 };
+
+/* Los nombres llegan EN MAYÚSCULAS desde el sistema: en la tienda se leen
+   mejor en tipo oración ("Vaso de cristal con tapa"). Las medidas como
+   "4.5X30" quedan como están. */
+export const displayName = (name: string | null | undefined): string => {
+  const text = String(name ?? "").trim().replace(/\s+/g, " ");
+  if (!text || text !== text.toUpperCase()) return text;
+  const lower = text
+    .split(" ")
+    .map((word) => (/\d/.test(word) ? word.toLowerCase().replace(/(\d)x(\d)/g, "$1×$2") : word.toLowerCase()))
+    .join(" ");
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+};
+
+/* "ECOCRISTAL" → "Ecocristal" (líneas y marcas) */
+export const displayLabel = (name: string | null | undefined): string => {
+  const text = String(name ?? "").trim();
+  if (!text || text !== text.toUpperCase()) return text;
+  return text.charAt(0) + text.slice(1).toLowerCase();
+};

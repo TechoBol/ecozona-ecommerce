@@ -23,11 +23,11 @@ import { base64ToFile, currency, downloadBlob } from "../../utils/publicStore";
    se crea sola. onConfirm({ codigoTransaccion, reservedSaleCode })
    debe devolver true cuando la venta quedó registrada. */
 
-export default function PublicQrSheet({ open, total, locationId, accessToken, onConfirm, onClose }) {
+export default function PublicQrSheet({ open, total, locationId, accessToken, qrApi, order, onConfirm, onClose }) {
   useLockBodyScroll(open);
 
   const { qr, status, message, canVerify, expired, busy, verify, regenerate } =
-    useQrPayment({ open, total, locationId, accessToken, onConfirm });
+    useQrPayment({ open, total, locationId, accessToken, qrApi, order, onConfirm });
 
   if (!open) return null;
 

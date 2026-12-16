@@ -117,14 +117,9 @@ const ProductDetail = () => {
     }
     addToCartWithQuantity({ ...product, inventories: [{ quantity: stock }] }, quantity);
 
-    // Tienda pública: /added-to-cart es una ruta con sesión (manda al login).
-    // El cliente vuelve al catálogo, donde ve su pedido en la barra de abajo.
-    if (isPublic) {
-      notificationToast(`${product.name} se añadió a tu pedido`);
-      navigate(`/inventory/${token}`);
-      return;
-    }
-    navigate("/added-to-cart", { state: { product, quantity, imageUrl, token } });
+    // El cliente vuelve al catálogo, donde ve su pedido en la barra de abajo
+    notificationToast(`${product.name} se añadió a tu pedido`);
+    navigate(`/inventory/${token}`);
   };
 
   /* ---------- estados de carga ---------- */
@@ -252,7 +247,8 @@ const ProductDetail = () => {
             )}
           </InfoBody>
 
-          {/* ── Cantidad + añadir ── */}
+          {/* ── Cantidad + añadir (solo tienda pública: el vendedor ya no vende desde acá) ── */}
+          {isPublic && (
           <BuyBar>
             <QtyStepper>
               <QtyButton
@@ -286,6 +282,7 @@ const ProductDetail = () => {
               )}
             </IconButton>
           </BuyBar>
+          )}
         </InfoCard>
       </DetailGrid>
 

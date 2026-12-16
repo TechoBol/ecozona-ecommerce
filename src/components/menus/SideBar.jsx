@@ -77,7 +77,6 @@ const Sidebar = ({ expanded, setExpanded }) => {
   const goToCustomers = goTo("/customers");
   const goToClosings = goTo("/cash-closings");
 
-  const [closingModalOpen, setClosingModalOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
 
   // En móvil el menú del usuario es una hoja desde abajo; en desktop, el popover
@@ -119,7 +118,6 @@ const Sidebar = ({ expanded, setExpanded }) => {
 
   const handleOpenClosing = () => {
     setMenuOpen(false);
-    setClosingModalOpen(true);
   };
 
   const handleGoToProfile = () => {
@@ -437,7 +435,7 @@ const Sidebar = ({ expanded, setExpanded }) => {
       document.removeEventListener("touchmove", handleTouchMove);
       document.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [expanded]);
+  }, [expanded, setExpanded]);
 
   // ── Sincroniza el item activo con la ruta actual ──
   useEffect(() => {
@@ -457,7 +455,7 @@ const Sidebar = ({ expanded, setExpanded }) => {
     if (!activeKey || !validKeys.includes(activeKey)) {
       setActiveKey(allItems[0].key);
     }
-  }, [location.pathname, allItems.map((i) => i.key).join(",")]);
+  }, [activeKey, allItems, location.pathname]);
 
   // ── Cierra el drawer en mobile cada vez que cambia de página ──
   // (en desktop el sidebar no colapsa solo al navegar, es intencional)
@@ -468,7 +466,7 @@ const Sidebar = ({ expanded, setExpanded }) => {
       setExpanded(false);
       setMenuOpen(false);
     }
-  }, [location.pathname]);
+  }, [expanded, location.pathname, menuOpen, setExpanded]);
 
   const handleNavClick = (item) => {
     item.onClick();

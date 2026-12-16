@@ -2,9 +2,10 @@ import io from "socket.io-client";
 import { useLoginStore } from "../components/store/loginStore";
 import { usePublicInventoryStore } from "../components/store/publicInventoryStore";
 
-/* El backend rechaza conexiones sin token. Se usa el del empleado y, en la
-   tienda pública, el del link. La conexión la abre/cierra App según haya
-   o no un token (ver syncSocketConnection). */
+/* Se usa el token del empleado y, en la tienda pública, el del link.
+   Sin token (visitante del ecommerce) se conecta como INVITADO: el backend
+   solo le manda avisos públicos (tarifas de delivery) y el pago de su QR.
+   App reconecta cuando cambia el token (ver syncSocketConnection). */
 const currentToken = () =>
   useLoginStore.getState().token || usePublicInventoryStore.getState().publicToken || "";
 
@@ -15,19 +16,15 @@ const socket = io(`${import.meta.env.VITE_API_WITHOUT_API}`, {
 
 let connectedWith = "";
 
-/* Conecta, reconecta con otro token o desconecta, según el token actual */
+const GUEST = "guest";
+
+/* Conecta o reconecta según el token actual (sin token: como invitado) */
 export const syncSocketConnection = () => {
-  const token = currentToken();
+  const identity = currentToken() || GUEST;
 
-  if (!token) {
-    connectedWith = "";
-    socket.disconnect();
-    return;
-  }
+  if (identity === connectedWith && (socket.connected || socket.active)) return;
 
-  if (token === connectedWith && (socket.connected || socket.active)) return;
-
-  connectedWith = token;
+  connectedWith = identity;
   socket.disconnect();
   socket.connect();
 };
@@ -40,16 +37,22 @@ export const watchQrPayment = (
 ): (() => void) => {
   const subscribe = () => socket.emit("subscribeQr", qrId);
 
+  // por si la conexión se cerró (normalmente App ya la tiene abierta)
+  if (!socket.connected && !socket.active) syncSocketConnection();
+
   const handler = ({ qrId: paidId }: { qrId: number | string }) => {
     if (Number(paidId) === Number(qrId)) onPaid();
   };
 
   socket.on("qrPaymentConfirmed", handler);
+  // el servidor ya registró la venta de ese pago
+  socket.on("qrSaleCreated", handler);
   socket.on("connect", subscribe);
   if (socket.connected) subscribe();
 
   return () => {
     socket.off("qrPaymentConfirmed", handler);
+    socket.off("qrSaleCreated", handler);
     socket.off("connect", subscribe);
     socket.emit("unsubscribeQr", qrId);
   };

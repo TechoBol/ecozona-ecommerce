@@ -7,7 +7,13 @@ interface ImportMetaEnv {
   readonly VITE_API_DOMAIN: string;
   readonly VITE_API_WITHOUT_API: string;
   readonly VITE_API_DOMAIN_TESORERIA: string;
+  /* dirección pública de la tienda (vista previa al compartir, sitemap) */
   readonly VITE_FRONT_URL: string;
+  /* estadísticas sin cookies (utils/analytics); vacío = desactivadas */
+  readonly VITE_UMAMI_WEBSITE_ID?: string;
+  readonly VITE_UMAMI_SRC?: string;
+  readonly VITE_ANALYTICS_DOMAIN?: string;
+  readonly VITE_ANALYTICS_SRC?: string;
 }
 
 interface ImportMeta {

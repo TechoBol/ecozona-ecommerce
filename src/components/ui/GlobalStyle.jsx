@@ -21,7 +21,7 @@ export const GlobalStyle = createGlobalStyle`
     height: 100%;
     width: 100%;
     background-color: ${theme.colors.surface};
-    font-family: "Poppins", sans-serif;
+    font-family: "Bricolage Grotesque", "Poppins", sans-serif;
   }
 
   button,

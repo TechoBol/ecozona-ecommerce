@@ -342,12 +342,14 @@ export const generarPDF = (
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(...TEXT_SECONDARY);
+    // ecommerce: el envío va en lugar del descuento (allá no hay descuento)
+    const deliveryFee = Number(venta?.deliveryFee) || 0;
     doc.text("Subtotal", tx, totalsTop);
-    doc.text("Descuento", tx, totalsTop + 4.5);
+    doc.text(deliveryFee > 0 ? "Envío" : "Descuento", tx, totalsTop + 4.5);
 
     doc.setTextColor(...TEXT);
     doc.text(money(subtotal), right, totalsTop, { align: "right" });
-    doc.text(money(discount), right, totalsTop + 4.5, { align: "right" });
+    doc.text(money(deliveryFee > 0 ? deliveryFee : discount), right, totalsTop + 4.5, { align: "right" });
 
     doc.setDrawColor(...PRIMARY);
     doc.setLineWidth(0.6);

@@ -5,7 +5,8 @@ import { cerrarSesion } from "../services/CerrarSesion";
 
 /* ── Archivos en S3/R2 ──
    Las credenciales viven solo en el backend: acá se piden URLs prefirmadas
-   (subida y descarga) a /storage (empleado) o /storagePublic (tienda).
+   (subida y descarga) a /storage (empleado), /storagePublic (link de un
+   vendedor) o /shop (ecommerce sin login: solo descargas de fotos).
    Las descargas se agrupan en un solo pedido por "tanda" y se guardan en
    caché hasta poco antes de vencer, así una lista de 300 productos hace
    2 pedidos y no 300. */
@@ -16,12 +17,17 @@ const CACHE_MARGIN_MS = 5 * 60 * 1000;
 
 type Mode = { token: string; isPublic: boolean };
 
-const basePath = ({ isPublic }: Mode) => `${API}/${isPublic ? "storagePublic" : "storage"}`;
+/* Sin token: ecommerce sin login */
+const basePath = ({ isPublic, token }: Mode) =>
+  `${API}/${!token ? "shop" : isPublic ? "storagePublic" : "storage"}`;
 
 const postJson = async (mode: Mode, path: string, body: unknown) => {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (mode.token) headers["x-access-token"] = mode.token;
+
   const res = await fetch(`${basePath(mode)}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-access-token": mode.token },
+    headers,
     body: JSON.stringify(body),
   });
 
@@ -113,7 +119,8 @@ export const useAmazonS3 = (publicToken?: string | null) => {
   const mode: Mode = useMemo(() => {
     if (publicToken) return { token: publicToken, isPublic: true };
     if (loginToken) return { token: loginToken, isPublic: false };
-    return { token: storedPublicToken || "", isPublic: Boolean(storedPublicToken) };
+    // sin token ni sesión: ecommerce (isPublic, va a /shop)
+    return { token: storedPublicToken || "", isPublic: true };
   }, [publicToken, loginToken, storedPublicToken]);
 
   return useMemo(() => {

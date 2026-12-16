@@ -14,6 +14,9 @@ export const useQr = (publicToken?: string | null) => {
     amount: number,
     locationId?: number,
     code?: string | null,
+    /* pedido completo (lo mismo que se manda a createSale): el servidor
+       registra la venta apenas el banco confirma, aunque se cierre el cobro */
+    order?: Record<string, unknown> | null,
   ) => {
     setLoading(true);
     try {
@@ -27,6 +30,7 @@ export const useQr = (publicToken?: string | null) => {
           amount,
           locationId,
           ...(code ? { code } : {}),
+          ...(order ? { order } : {}),
         }),
       });
 

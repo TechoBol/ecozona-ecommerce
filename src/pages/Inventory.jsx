@@ -4,10 +4,8 @@ import { useNavigate } from "react-router-dom";
 import useInventory from "../hooks/useInventory";
 import Beep from "../assets/sounds/Beep.mp3";
 import { useBranchStore } from "../components/store/branchStore";
-import { useCartStore } from "../components/store/cartStore";
 import { useAmazonS3 } from "../hooks/useAmazonS3";
 import BarcodeReader from "../components/Scanner/BarcodeReader";
-import MultiBarCodeReader from "../components/Scanner/MultiBarCodeReader";
 import { usePermissions } from "../hooks/usePermissions";
 import { useMobileTopBar } from "../hooks/useMobileTopBar";
 import { useIsMobile } from "../hooks/useIsMobile";
@@ -19,10 +17,9 @@ import { getWholesalePrice } from "../utils/pricing";
 import {
   Wrapper, PageCard, Header, PageTitleGroup, PageTitle, PageSubtitle,
   MobileSearchRow, ScrollArea, ProductsGrid, Card, ImageBox,
-  ProductImage, SelectedCheck, OutOfStockTag, ProductInfo, ProductName,
-  ProductCode, ProductFooter, Price, PriceGroup, WholesalePrice, Stock, BottomActions, BottomActionsInner,
-  ScannerButton, SelectionLabel, AddToCartButton, CartCount, ScannerOverlay,
-  ScanConfirmButton, RightActions, DetailButton, ActionsWrapper, ActionsTrigger,
+  ProductImage, OutOfStockTag, ProductInfo, ProductName,
+  ProductCode, ProductFooter, Price, PriceGroup, WholesalePrice, Stock, ScannerOverlay,
+  RightActions, DetailButton, ActionsWrapper, ActionsTrigger,
   ActionsPanel, ActionsItem, ActionsItemPrimary, ActionsDivider, ActionsSheet,
   SheetHandle, SheetTitle, SheetItem, SheetIcon, SheetPrimary, FilterRowWrapper,
 } from "../components/ui/Inventory";
@@ -47,7 +44,6 @@ import {
   MoreVertical,
   DollarSign,
   Search,
-  Check,
   X,
   ChevronRight,
   ImageIcon,
@@ -55,7 +51,6 @@ import {
 
 function Inventory() {
   const navigate = useNavigate();
-  const addToCart = useCartStore((state) => state.addToCart);
   const {
     products,
     allProducts,
@@ -71,11 +66,7 @@ function Inventory() {
   //Mobile
   const isMobile = useIsMobile();
 
-  const [selectedProducts, setSelectedProducts] = useState([]);
-  const [errorProductId, setErrorProductId] = useState(null);
   const [scanning, setScanning] = useState(false);
-  const [scanCartMode, setScanCartMode] = useState(false);
-  const [scannedProducts, setScannedProducts] = useState([]);
   const [lastScanned, setLastScanned] = useState({ code: "", time: 0 });
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
 
@@ -123,7 +114,6 @@ function Inventory() {
 
   const permissions = usePermissions();
   const isWarehouse = selectedLocation?.type === "WAREHOUSE";
-  const cartItems = useCartStore((state) => state.cartItems);
 
   ///////////////////////////////////////
   // BEEP
@@ -192,38 +182,6 @@ function Inventory() {
   };
 
   ///////////////////////////////////////
-  // CARRITO
-  ///////////////////////////////////////
-  const toggleSelect = (product) => {
-    setSelectedProducts((prev) => {
-      const exists = prev.some((p) => p.id === product.id);
-      return exists
-        ? prev.filter((p) => p.id !== product.id)
-        : [...prev, product];
-    });
-  };
-
-  const handleClick = (product) => {
-    if (!permissions.canSell) return;
-    /*const stock = getStock(product);
-    if (stock === 0) {
-      setErrorProductId(product.id);
-      setTimeout(() => setErrorProductId(null), 400);
-      return;
-    }*/
-    toggleSelect(product);
-  };
-
-  const isSelected = (id) => selectedProducts.some((p) => p.id === id);
-
-  const handleGoToCart = () => {
-    selectedProducts.forEach((product) =>
-      addToCart(product, selectedLocation?.id),
-    );
-    navigate("/cart");
-  };
-
-  ///////////////////////////////////////
   // IMÁGENES
   ///////////////////////////////////////
   const [imageUrls, setImageUrls] = useState({});
@@ -275,8 +233,6 @@ function Inventory() {
       return a.name.localeCompare(b.name);
     });
 
-  const lastErrorRef = useRef({ code: "", time: 0 });
-
   ///////////////////////////////////////
   // SCANNER
   ///////////////////////////////////////
@@ -292,70 +248,12 @@ function Inventory() {
     if (!found) return;
 
     playBeep();
-
-    if (scanCartMode) {
-      const stock = getStock(found);
-      if (stock === 0) {
-        const now = Date.now();
-        if (
-          lastErrorRef.current.code !== cleanCode ||
-          now - lastErrorRef.current.time > 1500
-        ) {
-          lastErrorRef.current = { code: cleanCode, time: now };
-        }
-        setErrorProductId(found.id);
-        setTimeout(() => setErrorProductId(null), 400);
-        return;
-      }
-      setScannedProducts((prev) => {
-        const exists = prev.find((p) => p.id === found.id);
-        if (exists) {
-          if ((exists.quantity || 1) >= stock) return prev;
-          return prev.map((p) =>
-            p.id === found.id ? { ...p, quantity: (p.quantity || 1) + 1 } : p,
-          );
-        }
-        return [...prev, { ...found, quantity: 1 }];
-      });
-      return;
-    }
-
     setSearch(cleanCode);
     setScanning(false);
   };
 
-  const openSearchScanner = () => {
-    setScanCartMode(false);
-    setScanning(true);
-  };
-  const openCartScanner = () => {
-    setScannedProducts([]);
-    setScanCartMode(true);
-    setScanning(true);
-  };
-  const closeScanner = () => {
-    setScanning(false);
-    setScanCartMode(false);
-  };
-
-  ///////////////////////////////////////
-  // CONFIRMAR ESCANEO → CARRITO
-  ///////////////////////////////////////
-  const totalScannedUnits = scannedProducts.reduce(
-    (sum, p) => sum + (p.quantity || 1),
-    0,
-  );
-
-  const handleConfirmScanned = () => {
-    scannedProducts.forEach((product) => {
-      for (let i = 0; i < (product.quantity || 1); i++) {
-        addToCart(product, selectedLocation?.id);
-      }
-    });
-    setScannedProducts([]);
-    closeScanner();
-    navigate("/cart");
-  };
+  const openSearchScanner = () => setScanning(true);
+  const closeScanner = () => setScanning(false);
 
   ///////////////////////////////////////
   // EXPORTAR
@@ -372,17 +270,6 @@ function Inventory() {
     generarInventoryPDF(getSortedProducts(), selectedLocation, getStock);
     setExportMenuOpen(false);
   };
-
-  ///////////////////////////////////////
-  // LEER EL CONTADOR DESDE CARTSTORE PARA MOSTRAR CANT PRODUCTOS CORRECTOS
-  ///////////////////////////////////////
-  const totalCartItems = useCartStore((state) =>
-    state.cartItems.reduce((acc, item) => acc + (item.quantity || 1), 0),
-  );
-
-  const newSelections = selectedProducts.filter(
-    (sp) => !cartItems.some((ci) => ci.id === sp.id),
-  ).length;
 
   ///////////////////////////////////////
   // RENDER
@@ -523,7 +410,6 @@ function Inventory() {
 
   // Móvil: sucursal y cantidad siempre visibles en la barra superior
   useMobileTopBar({ subtitle: `${selectedLocation?.name ?? ""} · ${countLabel}`, pinSubtitle: true });
-  const selectedCount = selectedProducts.length;
 
   ///////////////////////////////////////
   // RENDER
@@ -622,15 +508,12 @@ function Inventory() {
             {visibleProducts.map((product) => {
               const stock = getStock(product);
               const outOfStock = stock === 0;
-              const selected = isSelected(product.id);
               const imageUrl = imageUrls[product.id];
               const wholesale = getWholesalePrice(product);
 
               return (
                 <Card
                   key={product.id}
-                  $selected={selected}
-                  $error={errorProductId === product.id}
                   $outOfStock={outOfStock}
                   onMouseDown={() => handleMouseDown(product)}
                   onMouseUp={handleMouseUp}
@@ -638,7 +521,6 @@ function Inventory() {
                   onTouchStart={() => handleTouchStart(product)}
                   onTouchEnd={handleTouchEnd}
                   onTouchMove={handleTouchMove}
-                  onClick={() => handleClick(product)}
                 >
                   <ImageBox $out={outOfStock}>
                     {imageUrl ? (
@@ -651,12 +533,6 @@ function Inventory() {
                       />
                     ) : (
                       <ImageIcon size={30} strokeWidth={1.6} aria-hidden="true" />
-                    )}
-
-                    {selected && (
-                      <SelectedCheck aria-hidden="true">
-                        <Check size={15} strokeWidth={3} />
-                      </SelectedCheck>
                     )}
 
                     {outOfStock && <OutOfStockTag>Sin stock</OutOfStockTag>}
@@ -701,32 +577,6 @@ function Inventory() {
           </ProductsGrid>
         </ScrollArea>
       </PageCard>
-
-      {/* ── Barra inferior: escáner + carrito ── */}
-      {permissions.canSell && (
-        <BottomActions>
-          <BottomActionsInner>
-            <ScannerButton
-              type="button"
-              aria-label="Escanear productos al carrito"
-              onClick={openCartScanner}
-            >
-              <ScanLine size={22} />
-            </ScannerButton>
-
-            <SelectionLabel>
-              {selectedCount
-                ? `${selectedCount} seleccionado${selectedCount !== 1 ? "s" : ""}`
-                : "Toca un producto para agregarlo"}
-            </SelectionLabel>
-
-            <AddToCartButton type="button" onClick={handleGoToCart}>
-              Ir al carrito
-              <CartCount>{totalCartItems + newSelections}</CartCount>
-            </AddToCartButton>
-          </BottomActionsInner>
-        </BottomActions>
-      )}
 
       {/* ── Menú de acciones (portal a body) ──
           Desktop: panel flotante bajo el botón. Mobile: hoja inferior. */}
@@ -791,25 +641,7 @@ function Inventory() {
       {scanning &&
         createPortal(
           <ScannerOverlay>
-            {scanCartMode ? (
-              <>
-                <MultiBarCodeReader
-                  onDetected={handleBarcodeDetected}
-                  onClose={closeScanner}
-                />
-                {scannedProducts.length > 0 && (
-                  <ScanConfirmButton type="button" onClick={handleConfirmScanned}>
-                    Añadir {totalScannedUnits} producto
-                    {totalScannedUnits !== 1 ? "s" : ""} al carrito
-                  </ScanConfirmButton>
-                )}
-              </>
-            ) : (
-              <BarcodeReader
-                onDetected={handleBarcodeDetected}
-                onClose={closeScanner}
-              />
-            )}
+            <BarcodeReader onDetected={handleBarcodeDetected} onClose={closeScanner} />
           </ScannerOverlay>,
           document.body,
         )}
