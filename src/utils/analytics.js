@@ -19,6 +19,15 @@ const UMAMI_SRC = String(env.VITE_UMAMI_SRC || "https://cloud.umami.is/script.js
 const PLAUSIBLE_DOMAIN = String(env.VITE_ANALYTICS_DOMAIN || "").trim();
 const PLAUSIBLE_SRC = String(env.VITE_ANALYTICS_SRC || "https://plausible.io/js/script.js").trim();
 
+const SITE_HOST = (() => {
+  try {
+    const host = new URL(String(env.VITE_FRONT_URL || "")).hostname.replace(/^www\./, "");
+    return host && !/^\d+\.\d+\.\d+\.\d+$/.test(host) && host !== "localhost" ? `${host},www.${host}` : "";
+  } catch {
+    return "";
+  }
+})();
+
 const provider = UMAMI_ID ? "umami" : PLAUSIBLE_DOMAIN ? "plausible" : null;
 export const analyticsEnabled = Boolean(provider);
 
@@ -33,6 +42,8 @@ export const initAnalytics = () => {
   if (provider === "umami") {
     script.src = UMAMI_SRC;
     script.dataset.websiteId = UMAMI_ID;
+    // solo cuenta visitas en el dominio real (no en pruebas locales)
+    if (SITE_HOST) script.dataset.domains = SITE_HOST;
     // eventos anteriores a que cargue el script
     script.onload = () => queue.splice(0).forEach(([event, props]) => window.umami?.track(event, props));
   } else {
