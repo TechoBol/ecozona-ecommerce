@@ -3,6 +3,7 @@ import { Mail, MessageCircle, Phone, MapPin, LifeBuoy } from "lucide-react";
 import { Main, Crumbs, PageTitle, PageLead } from "../../components/ui/shop/Layout.styles";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import LegalToc from "../../components/shop/LegalToc";
+import { SOCIALS } from "../../components/shop/SocialIcons";
 import {
   Layout,
   Prose,
@@ -121,6 +122,23 @@ export default function ShopHelp() {
                 </span>
               </Channel>
             </ContactGrid>
+            {SOCIALS.length > 0 && (
+              <>
+                <h3>Síguenos</h3>
+                <p>Mira los productos nuevos, ofertas y videos de cómo se usan.</p>
+                <ContactGrid>
+                  {SOCIALS.map(({ key, label, url, Icon }) => (
+                    <Channel key={key} href={url} target="_blank" rel="noreferrer">
+                      <Icon size={22} />
+                      <span>
+                        <strong>{label}</strong>
+                        <small>Ver EcoZona en {label}</small>
+                      </span>
+                    </Channel>
+                  ))}
+                </ContactGrid>
+              </>
+            )}
           </section>
 
           <FaqIntro>

@@ -770,6 +770,7 @@ export const Footer = styled.footer`
     padding-top: 20px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
     flex-wrap: wrap;
     font-size: 14px;
@@ -785,6 +786,35 @@ export const Footer = styled.footer`
   }
   a:hover {
     color: ${colors.text};
+  }
+`;
+
+/* Redes sociales del pie: íconos redondos que abren cada página */
+export const FooterSocial = styled.nav`
+  && {
+    align-items: center;
+    gap: 8px;
+  }
+  > span {
+    margin-right: 4px;
+  }
+  a {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid ${colors.border};
+    background: ${colors.surface};
+    transition: color 0.15s, border-color 0.15s;
+  }
+  a:hover {
+    color: ${colors.primary};
+    border-color: ${colors.primary};
+  }
+  a:focus-visible {
+    outline: 2px solid ${colors.text};
+    outline-offset: 2px;
   }
 `;
 

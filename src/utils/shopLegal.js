@@ -19,6 +19,11 @@ export const BUSINESS = {
   phone: "+591 75604024",
   // mismo número en WhatsApp, solo dígitos con código de país
   whatsapp: "59175604024",
+  // redes sociales: pegar el enlace de cada página. Si queda vacío, no se muestra.
+  social: {
+    facebook: "https://www.facebook.com/share/155c78V89Dv/",
+    tiktok: "https://www.tiktok.com/@ecozona.bolivia",
+  },
 };
 
 // enlace de WhatsApp con un mensaje ya escrito (el cliente solo lo envía)

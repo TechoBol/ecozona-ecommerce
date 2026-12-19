@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
+import { SOCIALS } from "./SocialIcons";
 import useSWR, { mutate } from "swr";
 import { ChevronDown, Heart, Menu, Search, ShoppingCart, X } from "lucide-react";
 
@@ -23,6 +24,7 @@ import {
   CategoryGroup,
   CategoryItem,
   Footer,
+  FooterSocial,
   CartBar,
 } from "../ui/shop/Layout.styles";
 import { ShopContext } from "./ShopContext";
@@ -255,7 +257,7 @@ export default function ShopLayout() {
 
   const qtyById = useMemo(
     () => Object.fromEntries(items.filter((i) => !i.soldOut).map((i) => [i.id, i.quantity])),
-    [items],
+    [items]
   );
   const units = cartUnits(items);
   const total = cartTotal(items);
@@ -264,13 +266,13 @@ export default function ShopLayout() {
     (product) => {
       if (!add(product)) notificationToast("Este producto está agotado");
     },
-    [add],
+    [add]
   );
   const increase = useCallback(
     (product) => {
       if (!inc(product.id)) notificationToast("No hay más unidades disponibles de este producto");
     },
-    [inc],
+    [inc]
   );
 
   /* ── Favoritos (con sesión, en la cuenta) ── */
@@ -403,6 +405,16 @@ export default function ShopLayout() {
         <Footer>
           <div>
             <span>© {new Date().getFullYear()} Todos los derechos reservados Ecozona </span>
+            {SOCIALS.length > 0 && (
+              <FooterSocial aria-label="Redes sociales">
+                <span>Síguenos</span>
+                {SOCIALS.map(({ key, label, url, Icon }) => (
+                  <a key={key} href={url} target="_blank" rel="noreferrer" aria-label={`EcoZona en ${label}`}>
+                    <Icon size={18} />
+                  </a>
+                ))}
+              </FooterSocial>
+            )}
             <nav aria-label="Contacto e información legal">
               <Link to="/contacto">Contacto y ayuda</Link>
               <span>|</span>
