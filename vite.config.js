@@ -16,7 +16,7 @@ const PUBLIC_PAGES = [
   { path: "/ofertas", priority: "0.9", changefreq: "daily" },
   { path: "/nuevos", priority: "0.8", changefreq: "weekly" },
   { path: "/marcas", priority: "0.6", changefreq: "weekly" },
-  { path: "/ayuda", priority: "0.4", changefreq: "monthly" },
+  { path: "/contacto", priority: "0.5", changefreq: "monthly" },
   { path: "/terminos", priority: "0.2", changefreq: "yearly" },
   { path: "/privacidad", priority: "0.2", changefreq: "yearly" },
 ];

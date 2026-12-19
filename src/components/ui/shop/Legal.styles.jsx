@@ -155,35 +155,13 @@ export const ContactCard = styled.div`
   }
 `;
 
-/* Página de ayuda: botón principal de WhatsApp y enlaces por tema */
+/* Contacto y ayuda: enlaces de WhatsApp y correo debajo de cada tema */
 export const HelpActions = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
   margin-top: 16px;
-`;
-
-export const WhatsAppButton = styled.a`
-  && {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 20px;
-    border-radius: ${radius.pill};
-    background: ${colors.primary};
-    color: ${colors.onAccent};
-    font-weight: 600;
-    text-decoration: none;
-  }
-  &&:hover {
-    filter: brightness(0.92);
-  }
-  &&:focus-visible {
-    outline: 2px solid ${colors.text};
-    outline-offset: 2px;
-  }
 `;
 
 export const TopicLink = styled.a`
@@ -195,26 +173,84 @@ export const TopicLink = styled.a`
   }
 `;
 
-export const MailButton = styled.a`
+/* Contacto: un canal por tarjeta (WhatsApp destacado). $wide ocupa la fila entera */
+export const ContactGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+
+  ${media.tablet} {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+
+export const Channel = styled.a`
   && {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 20px;
-    border-radius: ${radius.pill};
-    border: 1.5px solid ${colors.text};
-    background: transparent;
-    color: ${colors.text};
-    font-weight: 600;
+    grid-column: ${({ $wide }) => ($wide ? "1 / -1" : "auto")};
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: ${radius.lg};
+    border: 1px solid ${({ $main }) => ($main ? colors.primary : colors.border)};
+    background: ${({ $main }) => ($main ? colors.primary : colors.surface)};
+    color: ${({ $main }) => ($main ? colors.onAccent : colors.text)};
+    font-weight: 400;
     text-decoration: none;
+    transition: border-color 0.15s, background 0.15s, filter 0.15s;
   }
   &&:hover {
-    background: ${colors.text};
-    color: ${colors.onAccent};
+    ${({ $main }) => ($main ? "filter: brightness(0.93);" : `border-color: ${colors.text};`)}
   }
   &&:focus-visible {
     outline: 2px solid ${colors.text};
     outline-offset: 2px;
+  }
+
+  > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: ${({ $main }) => ($main ? colors.onAccent : colors.primary)};
+  }
+  > span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.4;
+  }
+  strong {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  > span > span {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  small {
+    margin-top: 4px;
+    font-size: 13px;
+    opacity: ${({ $main }) => ($main ? 0.9 : 1)};
+    color: ${({ $main }) => ($main ? "inherit" : colors.textSecondary)};
+  }
+`;
+
+/* Encabezado de las preguntas frecuentes, separado del contacto */
+export const FaqIntro = styled.div`
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid ${colors.border};
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 26px;
+  }
+  p {
+    margin: 0;
+    color: ${colors.textSecondary};
+  }
+  & + section {
+    border-top: none;
+    margin-top: 0;
   }
 `;

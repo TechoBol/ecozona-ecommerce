@@ -271,7 +271,7 @@ export default function ShopTerms() {
             <h2>Contacto</h2>
             <p>
               Para consultas, cancelaciones, cambios o reclamos escríbenos por WhatsApp o al correo de soporte. En{" "}
-              <Link to="/ayuda">Ayuda</Link> ves qué hacer en cada caso.
+              <Link to="/contacto">Contacto y ayuda</Link> ves qué hacer en cada caso.
             </p>
             <ContactCard>
               <div>
