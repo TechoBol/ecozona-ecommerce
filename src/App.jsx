@@ -139,7 +139,8 @@ function App() {
                 <Route path="/pedidos" element={<MyOrders />} />
                 <Route path="/privacidad" element={<ShopPrivacy />} />
                 <Route path="/terminos" element={<ShopTerms />} />
-                <Route path="/ayuda" element={<ShopHelp />} />
+                <Route path="/contacto" element={<ShopHelp />} />
+                <Route path="/ayuda" element={<Navigate to="/contacto" replace />} />
                 {/* dirección que no existe: se avisa en vez de mandar al inicio */}
                 <Route path="*" element={<ShopNotFound />} />
               </Route>

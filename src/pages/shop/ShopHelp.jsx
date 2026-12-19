@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle, Phone, MapPin, LifeBuoy } from "lucide-react";
 import { Main, Crumbs, PageTitle, PageLead } from "../../components/ui/shop/Layout.styles";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import LegalToc from "../../components/shop/LegalToc";
@@ -7,21 +7,22 @@ import {
   Layout,
   Prose,
   Summary,
-  ContactCard,
   HelpActions,
-  WhatsAppButton,
   TopicLink,
-  MailButton,
+  ContactGrid,
+  Channel,
+  FaqIntro,
 } from "../../components/ui/shop/Legal.styles";
 import { BUSINESS, STORE_RULES, supportMailLink, whatsappLink } from "../../utils/shopLegal";
 
-/* ── Ayuda y soporte ──
-   A quién escribir y qué hacer en cada problema común (pago, cancelación,
-   daños, cambios, demoras, reembolsos, código de ingreso). Los plazos salen
+/* ── Contacto y ayuda ──
+   Arriba, los canales para comunicarse con la tienda (WhatsApp, teléfono,
+   correo, tienda física). Debajo, qué hacer en cada problema común (pago,
+   cancelación, daños, cambios, demoras, reembolsos, código de ingreso). Los plazos salen
    de utils/shopLegal para que coincidan siempre con los Términos. */
 
 const SECTIONS = [
-  { id: "contacto", title: "Cómo contactarnos" },
+  { id: "contacto", title: "Contáctanos" },
   { id: "antes", title: "Qué tener a mano" },
   { id: "pago", title: "Pagué y no veo mi pedido" },
   { id: "cancelar", title: "Quiero cancelar" },
@@ -50,7 +51,7 @@ function Ask({ topic, subject }) {
 }
 
 export default function ShopHelp() {
-  useDocumentTitle("Ayuda y soporte · EcoZona");
+  useDocumentTitle("Contacto y ayuda · EcoZona");
   const hours = STORE_RULES.hours.replace(/^de l/, "L");
 
   return (
@@ -58,12 +59,15 @@ export default function ShopHelp() {
       <Crumbs aria-label="Estás en">
         <Link to="/">Inicio</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Ayuda</span>
+        <span aria-current="page">Contacto y ayuda</span>
       </Crumbs>
 
       <div>
-        <PageTitle>Ayuda y soporte</PageTitle>
-        <PageLead>Problemas con un pago, un pedido, un cambio o una devolución: aquí ves qué hacer y a quién escribir.</PageLead>
+        <PageTitle>Contacto y ayuda</PageTitle>
+        <PageLead>
+          Escríbenos, llámanos o visítanos. Si tienes un problema con un pago, un pedido o un cambio, más abajo ves
+          qué hacer.
+        </PageLead>
       </div>
 
       <Layout>
@@ -71,51 +75,58 @@ export default function ShopHelp() {
 
         <Prose>
           <section id="contacto">
-            <h2>Cómo contactarnos</h2>
-            <Summary>
-              <p>
-                Escríbenos por <b>WhatsApp</b>, que es lo más rápido, o al correo de soporte{" "}
-                <a href={`mailto:${BUSINESS.supportEmail}`}>{BUSINESS.supportEmail}</a>. Te atendemos{" "}
-                {STORE_RULES.hours}; si escribes fuera de ese horario, te respondemos el siguiente día hábil.
-              </p>
-              <HelpActions>
-                <WhatsAppButton href={whatsappLink("Hola, necesito ayuda con ")} target="_blank" rel="noreferrer">
-                  <MessageCircle size={18} aria-hidden="true" />
-                  Escribir por WhatsApp
-                </WhatsAppButton>
-                <MailButton href={supportMailLink("Necesito ayuda")}>
-                  <Mail size={18} aria-hidden="true" />
-                  Enviar correo
-                </MailButton>
-              </HelpActions>
-            </Summary>
-            <ContactCard>
-              <div>
-                <span>WhatsApp</span>
-                <a href={whatsappLink()} target="_blank" rel="noreferrer">
-                  {BUSINESS.phone}
-                </a>
-              </div>
-              <div>
-                <span>Teléfono</span>
-                <a href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`}>{BUSINESS.phone}</a>
-              </div>
-              <div>
-                <span>Soporte</span>
-                <a href={`mailto:${BUSINESS.supportEmail}`}>{BUSINESS.supportEmail}</a>
-              </div>
-              <div>
-                <span>Horario</span>
-                <b>{hours}</b>
-              </div>
-              <div>
-                <span>Tienda</span>
-                <a href={BUSINESS.mapUrl} target="_blank" rel="noreferrer">
-                  {BUSINESS.address}
-                </a>
-              </div>
-            </ContactCard>
+            <h2>Contáctanos</h2>
+            <p>
+              Te atendemos {STORE_RULES.hours}. Si escribes fuera de ese horario, te respondemos el siguiente día hábil.
+            </p>
+            <ContactGrid>
+              <Channel href={whatsappLink("Hola, quisiera consultar sobre ")} target="_blank" rel="noreferrer" $main>
+                <MessageCircle size={22} aria-hidden="true" />
+                <span>
+                  <strong>WhatsApp</strong>
+                  <span>{BUSINESS.phone}</span>
+                  <small>Lo más rápido: consultas, precios y pedidos.</small>
+                </span>
+              </Channel>
+              <Channel href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`}>
+                <Phone size={22} aria-hidden="true" />
+                <span>
+                  <strong>Llámanos</strong>
+                  <span>{BUSINESS.phone}</span>
+                  <small>En horario de atención.</small>
+                </span>
+              </Channel>
+              <Channel href={`mailto:${BUSINESS.email}`}>
+                <Mail size={22} aria-hidden="true" />
+                <span>
+                  <strong>Correo</strong>
+                  <span>{BUSINESS.email}</span>
+                  <small>Consultas generales y cotizaciones.</small>
+                </span>
+              </Channel>
+              <Channel href={supportMailLink("Necesito ayuda con mi pedido")}>
+                <LifeBuoy size={22} aria-hidden="true" />
+                <span>
+                  <strong>Soporte de pedidos</strong>
+                  <span>{BUSINESS.supportEmail}</span>
+                  <small>Pagos, cancelaciones, cambios y devoluciones.</small>
+                </span>
+              </Channel>
+              <Channel href={BUSINESS.mapUrl} target="_blank" rel="noreferrer" $wide>
+                <MapPin size={22} aria-hidden="true" />
+                <span>
+                  <strong>Visítanos</strong>
+                  <span>{BUSINESS.address}</span>
+                  <small>{hours} · Ver en el mapa</small>
+                </span>
+              </Channel>
+            </ContactGrid>
           </section>
+
+          <FaqIntro>
+            <h2>Preguntas frecuentes</h2>
+            <p>Qué hacer si algo salió mal con tu compra.</p>
+          </FaqIntro>
 
           <section id="antes">
             <h2>Qué tener a mano</h2>

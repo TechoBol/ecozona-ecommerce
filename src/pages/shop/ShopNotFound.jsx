@@ -38,7 +38,7 @@ export default function ShopNotFound() {
         <EmptyActions>
           <PrimaryLink to="/tienda">Ir a la tienda</PrimaryLink>
           <SecondaryLink to="/ofertas">Ver ofertas</SecondaryLink>
-          <SecondaryLink to="/ayuda">Ayuda</SecondaryLink>
+          <SecondaryLink to="/contacto">Contacto y ayuda</SecondaryLink>
         </EmptyActions>
       </EmptyCard>
     </Main>

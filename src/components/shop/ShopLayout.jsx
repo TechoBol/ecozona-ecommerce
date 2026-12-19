@@ -403,8 +403,8 @@ export default function ShopLayout() {
         <Footer>
           <div>
             <span>© {new Date().getFullYear()} Todos los derechos reservados Ecozona </span>
-            <nav aria-label="Ayuda e información legal">
-              <Link to="/ayuda">Ayuda</Link>
+            <nav aria-label="Contacto e información legal">
+              <Link to="/contacto">Contacto y ayuda</Link>
               <span>|</span>
               <Link to="/terminos">Términos y condiciones</Link>
               <span>|</span>
