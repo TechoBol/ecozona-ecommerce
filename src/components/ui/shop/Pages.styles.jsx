@@ -68,7 +68,7 @@ export const OfferPhoto = styled.div`
   align-self: stretch;
   border-radius: 20px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.14);
+  background: ${colors.onDarkBadge};
   min-height: 200px;
 
   img {
@@ -416,7 +416,7 @@ export const LetterBar = styled.div`
   }
   button[aria-pressed="true"] {
     background: ${colors.text};
-    color: ${colors.onAccent};
+    color: ${colors.surface};
   }
   button:disabled {
     color: ${colors.textDisabled};

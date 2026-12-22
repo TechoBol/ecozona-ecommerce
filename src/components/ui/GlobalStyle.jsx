@@ -1,11 +1,25 @@
 import { createGlobalStyle } from "styled-components";
 
-import { theme } from "./Theme";
+import { theme, lightColors, darkColors, cssVars } from "./Theme";
 
 export const GlobalStyle = createGlobalStyle`
 
+  /* Colores del theme como variables CSS (ver Theme.jsx).
+     Modo oscuro: <html data-theme="dark"> (solo en la tienda). */
   :root {
     -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+    ${cssVars(lightColors)}
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    ${cssVars(darkColors)}
+  }
+
+  /* mapa de entrega en oscuro: se oscurecen solo las calles, no los marcadores */
+  :root[data-theme="dark"] .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
   }
 
   *, *::before, *::after {

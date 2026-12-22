@@ -1,6 +1,4 @@
 import { Capacitor, registerPlugin } from "@capacitor/core";
-import { Filesystem, Directory } from "@capacitor/filesystem";
-import { Share } from "@capacitor/share";
 import { jsPDF } from "jspdf";
 import Swal from "sweetalert2";
 
@@ -13,38 +11,6 @@ const blobABase64 = (blob) =>
     r.onerror = reject;
     r.readAsDataURL(blob);
   });
-
-// Guarda en la carpeta Descargas y ofrece abrirlo
-export async function guardarEnDescargas(blob, nombre) {
-  const mime = blob.type || "application/pdf";
-  const data = await blobABase64(blob);
-
-  try {
-    const { uri } = await Descargas.guardar({ nombre, data, mime });
-
-    const r = await Swal.fire({
-      icon: "success",
-      title: "Guardado en Descargas",
-      text: nombre,
-      showCancelButton: true,
-      confirmButtonText: "Abrir",
-      cancelButtonText: "Cerrar",
-    });
-    if (r.isConfirmed) {
-      await Descargas.abrir({ uri, mime }).catch(() =>
-        Swal.fire("No hay una app para abrir este archivo"),
-      );
-    }
-  } catch (e) {
-    // Respaldo (Android antiguo): menú Compartir
-    const f = await Filesystem.writeFile({
-      path: nombre,
-      data,
-      directory: Directory.Cache,
-    });
-    await Share.share({ title: nombre, url: f.uri });
-  }
-}
 
 // Abre con el selector "Abrir con" sin guardar en Descargas
 export async function abrirSinDescargar(blob, nombre) {

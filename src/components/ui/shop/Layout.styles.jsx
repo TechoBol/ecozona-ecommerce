@@ -835,7 +835,7 @@ export const CartBar = styled(Link)`
     padding: 0 8px 0 18px;
     border-radius: ${radius.pill};
     background: ${colors.text};
-    color: ${colors.onAccent};
+    color: ${colors.surface};
     text-decoration: none;
     box-shadow: 0 12px 32px ${colors.shadowStrong};
     display: flex;

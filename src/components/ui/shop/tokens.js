@@ -107,7 +107,7 @@ export const secondaryButton = css`
 
   &:hover:not(:disabled) {
     background: ${colors.text};
-    color: ${colors.onAccent};
+    color: ${colors.surface};
   }
   &:disabled {
     opacity: 0.5;

@@ -26,41 +26,6 @@ export const getStockLevel = (product: any): StockLevel => {
 };
 
 /* Sucursal donde el cliente recoge (la del link público) */
-export const getLocationId = (product: any): number | undefined =>
-  product?.locationId ??
-  product?.location?.id ??
-  product?.inventories?.[0]?.locationId ??
-  undefined;
-
-/* El token del link público es un JWT que ya trae la sucursal del vendedor
-   ({ sellerId, locationId, publicLinkId, ... }). Solo se lee, no se valida:
-   la validación la hace el backend. */
-export const getTokenPayload = (token?: string | null): any => {
-  try {
-    const part = (token || "").split(".")[1];
-    if (!part) return null;
-    const base64 = part.replace(/-/g, "+").replace(/_/g, "/");
-    const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
-    const json = decodeURIComponent(
-      Array.from(atob(padded), (c) => "%" + c.charCodeAt(0).toString(16).padStart(2, "0")).join(""),
-    );
-    return JSON.parse(json);
-  } catch {
-    return null;
-  }
-};
-
-export const getTokenLocationId = (token?: string | null): number | undefined => {
-  const id = Number(getTokenPayload(token)?.locationId);
-  return Number.isFinite(id) && id > 0 ? id : undefined;
-};
-
-export const getStoreName = (product: any): string | null =>
-  product?.locationName ??
-  product?.location?.name ??
-  product?.inventories?.[0]?.location?.name ??
-  null;
-
 export const currency = (value: number | string | null | undefined): string =>
   `Bs. ${Number(value || 0).toLocaleString("es-BO", {
     minimumFractionDigits: 2,

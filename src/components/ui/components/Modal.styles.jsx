@@ -130,19 +130,6 @@ export const DialogDescription = styled.p`
 
 /* ---------- Encabezado: código + estado ---------- */
 
-export const HeaderLine = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-`;
-
-export const HeaderButtons = styled.div`
-  display: flex;
-  gap: 8px;
-  flex-shrink: 0;
-`;
-
 /* $static: el cuerpo no hace scroll; lo hace solo una lista interna
    (ScrollList), así lo de arriba queda siempre a la vista. */
 export const DialogBody = styled.div`
@@ -166,41 +153,6 @@ export const DialogBody = styled.div`
   }
 `;
 
-/* Buscador + filtros arriba de una lista dentro del modal.
-   flex: none para que no se estire a lo alto en el cuerpo (que es columna). */
-export const DialogToolbar = styled.div`
-  flex: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-
-  /* el buscador ocupa lo que sobra */
-  && > label {
-    flex: 1 1 240px;
-    max-width: none;
-  }
-
-  ${media.tablet} {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-
-    /* en columna nada se estira a lo alto (incluye el buscador,
-       que arriba tiene una regla más fuerte con su base de 240px) */
-    && > *,
-    && > label {
-      flex: none;
-      width: 100%;
-    }
-
-    /* opciones del filtro repartidas a lo ancho */
-    && > [role="radiogroup"] > * {
-      flex: 1;
-    }
-  }
-`;
-
 export const DialogFooter = styled.div`
   display: flex;
   gap: 10px;
@@ -216,66 +168,11 @@ export const DialogFooter = styled.div`
    PIE CON RESUMEN (ej. total a cobrar sobre los botones)
    ========================================================= */
 
-/* Resumen sobre los botones del pie */
-export const FooterSummary = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 4px 12px;
-  font-size: 13px;
-  color: ${colors.textSecondary};
-
-  strong {
-    font-size: 15px;
-    font-weight: 700;
-    color: ${colors.text};
-  }
-`;
-
-export const FooterStack = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 16px 24px 24px;
-  border-top: 1px solid ${colors.divider};
-
-  > div:last-child {
-    display: flex;
-    gap: 10px;
-  }
-
-  ${media.tablet} {
-    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
-  }
-`;
-
 /* =========================================================
    CONFIRMACIÓN DENTRO DEL MODAL (rechazar, anular...)
    ========================================================= */
 
 /* ---------- Bloque de confirmación (rechazar, anular...) ---------- */
-
-export const ConfirmBlock = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border-radius: 18px;
-  background: ${colors.primaryBg};
-  border: 1px solid ${colors.errorBg};
-`;
-
-export const ConfirmTitle = styled.span`
-  font-size: 13px;
-  font-weight: 600;
-  color: ${colors.errorStrong};
-`;
-
-export const ConfirmText = styled.span`
-  font-size: 12px;
-  line-height: 1.45;
-  color: ${colors.textSecondary};
-`;
 
 /* =========================================================
    ALERTA / CONFIRMACIÓN CORTA (ej. ¿Eliminar la marca?)
@@ -401,57 +298,7 @@ export const AlertActions = styled.div`
   }
 `;
 
-/* Contenido extra dentro de la alerta (un campo, un selector de fecha...) */
-export const AlertBody = styled.div`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-`;
-
 /* =========================================================
    VISOR (PDF, imágenes): fondo gris con scroll propio
    ========================================================= */
-
-export const DialogStage = styled.div`
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  background: ${colors.background};
-  border-top: 1px solid ${colors.divider};
-
-  /* las páginas del PDF como hojas, una debajo de otra */
-  .react-pdf__Document {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .react-pdf__Page {
-    box-shadow: 0 2px 10px ${colors.shadow};
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  ${media.tablet} {
-    padding: 12px;
-  }
-`;
-
-export const StageMessage = styled.div`
-  margin: auto;
-  padding: 40px 16px;
-  text-align: center;
-  font-size: 14px;
-  color: ${({ $error }) => ($error ? colors.errorStrong : colors.textSecondary)};
-`;
 

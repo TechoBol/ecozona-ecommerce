@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useQr } from "./useQr";
 import { useQrSessionStore } from "../components/store/qrSessionStore";
 import socket, { watchQrPayment } from "../services/SocketIOConnection";
 
@@ -27,14 +26,22 @@ type ConfirmArgs = {
   qrClaim?: string | null;
 };
 
+type QrApi = {
+  generateQr: (
+    amount: number,
+    locationId?: number,
+    code?: string | null,
+    order?: Record<string, unknown> | null,
+  ) => Promise<any>;
+  checkQrStatus: (qrId: number) => Promise<any>;
+};
+
 type Options = {
   open: boolean;
   total: number;
   locationId?: number;
-  /* token del link público: el cliente no tiene sesión de empleado */
-  accessToken?: string | null;
-  /* ecommerce: { generateQr, checkQrStatus } propios (rutas /shop, sin token) */
-  qrApi?: Pick<ReturnType<typeof useQr>, "generateQr" | "checkQrStatus">;
+  /* { generateQr, checkQrStatus } de la tienda (rutas /shop, ver createShopQrApi) */
+  qrApi: QrApi;
   /* pedido (lo mismo que createSale, sin el pago) */
   order?: Record<string, unknown> | null;
   onConfirm: (args: ConfirmArgs) => Promise<boolean>;
@@ -50,9 +57,8 @@ const STATUS_MESSAGES: Record<string, string> = {
 /* A los cuántos segundos aparece "¿Ya pagaste? Verificar pago" */
 const VERIFY_AFTER_MS = 30 * 1000;
 
-export function useQrPayment({ open, total, locationId, accessToken, qrApi, order, onConfirm }: Options) {
-  const defaultApi = useQr(accessToken);
-  const { generateQr, checkQrStatus } = qrApi ?? defaultApi;
+export function useQrPayment({ open, total, locationId, qrApi, order, onConfirm }: Options) {
+  const { generateQr, checkQrStatus } = qrApi;
   const setReserved = useQrSessionStore((s: any) => s.setReserved);
   const clearReserved = useQrSessionStore((s: any) => s.clear);
 

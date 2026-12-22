@@ -21,31 +21,17 @@
     "@capacitor/filesystem": "^8.1.5",
     "@capacitor/share": "^8.0.3",
     "@capacitor/splash-screen": "^8.0.2",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mantine/form": "^7.17.8",
-    "@mui/material": "^9.0.0",
-    "@mui/x-data-grid": "^9.0.2",
-    "browser-image-compression": "^2.0.2",
-    "dayjs": "^1.11.20",
-    "exceljs": "^4.4.0",
-    "file-saver": "^2.0.5",
-    "html5-qrcode": "^2.3.8",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.7.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-icons": "^5.6.0",
-    "react-pdf": "10.5.0",
     "react-router-dom": "^7.14.0",
-    "recharts": "^3.10.1",
     "socket.io-client": "^4.8.4",
     "styled-components": "^6.3.12",
     "sweetalert2": "^11.26.26",
     "swr": "^2.4.1",
-    "xlsx-js-style": "^1.2.0",
     "zustand": "^5.0.12"
   },
   "devDependencies": {
@@ -81,6 +67,7 @@
     "ws": "^8.23.1",
     "dompurify": "^3.5.1",
     "tar": "^8.1.5",
-    "glob": "^15.0.2"
+    "glob": "^15.0.2",
+    "plist": "^5.2.2"
   }
 }

@@ -197,7 +197,7 @@ export const OfferStrip = styled.a`
   padding: 18px 24px;
   border-radius: 20px;
   background: ${colors.text};
-  color: ${colors.onAccent};
+  color: ${colors.surface};
   text-decoration: none;
   font-family: ${fonts.body};
 

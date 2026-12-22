@@ -314,7 +314,7 @@ export const SessionAction = styled.button`
 
   &:hover {
     background: ${colors.text};
-    color: ${colors.onAccent};
+    color: ${colors.surface};
   }
 `;
 
@@ -335,7 +335,7 @@ export const OrderList = styled.div`
 
 export const OrderCard = styled.article`
   ${card}
-  box-shadow: 0 2px 10px rgba(26, 26, 26, 0.06);
+  box-shadow: 0 2px 10px ${colors.shadow};
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -380,12 +380,12 @@ const badgeTones = {
     color: ${colors.errorStrong};
   `,
   progress: css`
-    background: #e3f2fd;
-    color: #1565c0;
+    background: ${colors.infoBg};
+    color: ${colors.infoStrong};
   `,
   waiting: css`
     background: ${colors.warningBg};
-    color: #8a5800;
+    color: ${colors.stockLowStrong};
   `,
   muted: css`
     background: ${colors.background};
@@ -643,7 +643,7 @@ export const ReceiptButton = styled.button`
 
   &:hover:not(:disabled) {
     background: ${colors.text};
-    color: ${colors.onAccent};
+    color: ${colors.surface};
   }
   &:disabled {
     opacity: 0.55;

@@ -60,7 +60,7 @@ const postJson = async (path: string, body: unknown) => {
   return data;
 };
 
-/* Misma interfaz que useQr ({ generateQr, checkQrStatus }) para useQrPayment.
+/* { generateQr, checkQrStatus } que usa useQrPayment.
    El monto lo calcula el backend; expectedTotal es lo que vio el cliente. */
 export type ShopDeliveryPayload =
   | { type: "DELIVERY"; latitude: number; longitude: number; address: string }
@@ -234,7 +234,6 @@ const sendJson = async (method: string, path: string, body?: unknown) => {
   return data;
 };
 
-export const getMyFavorites = async (): Promise<number[]> => (await getJson("/me/favorites"))?.productIds ?? [];
 export const mergeMyFavorites = async (productIds: number[]): Promise<number[]> =>
   (await sendJson("POST", "/me/favorites/merge", { productIds }))?.productIds ?? [];
 export const addMyFavorite = (productId: number) => sendJson("PUT", `/me/favorites/${productId}`);
