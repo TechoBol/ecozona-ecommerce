@@ -39,7 +39,7 @@ export const Notice = styled.div`
   > svg {
     flex-shrink: 0;
     margin-top: 1px;
-    color: ${({ $tone }) => ($tone === "error" ? colors.errorStrong : "#A66A00")};
+    color: ${({ $tone }) => ($tone === "error" ? colors.errorStrong : colors.stockLow)};
   }
   ul {
     margin: 4px 0 0;
@@ -190,7 +190,7 @@ export const Flag = styled.em`
   padding: 2px 8px;
   border-radius: ${radius.pill};
   background: ${({ $tone }) => ($tone === "error" ? colors.errorBg : colors.warningBg)};
-  color: ${({ $tone }) => ($tone === "error" ? colors.errorStrong : "#8A5800")};
+  color: ${({ $tone }) => ($tone === "error" ? colors.errorStrong : colors.stockLowStrong)};
 `;
 
 export const QtyStepper = styled.div`
@@ -449,75 +449,6 @@ export const Hint = styled.p`
   a {
     color: inherit;
     font-weight: 600;
-  }
-`;
-
-export const MiniList = styled.ul`
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 280px;
-  overflow-y: auto;
-  /* lugar para el número de unidades sobre la foto */
-  padding: 8px 2px 2px 0;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-  }
-  li > span:nth-child(2) {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  li > b {
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-`;
-
-export const MiniThumb = styled.span`
-  position: relative;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  background: ${soft};
-  color: ${colors.textDisabled};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-  }
-  i {
-    position: absolute;
-    top: -6px;
-    right: -6px;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 5px;
-    box-sizing: border-box;
-    border-radius: ${radius.pill};
-    background: ${colors.text};
-    color: ${colors.onAccent};
-    font-size: 11px;
-    font-style: normal;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 `;
 

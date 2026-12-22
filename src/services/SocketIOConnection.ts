@@ -1,17 +1,9 @@
 import io from "socket.io-client";
-import { useLoginStore } from "../components/store/loginStore";
-import { usePublicInventoryStore } from "../components/store/publicInventoryStore";
-
-/* Se usa el token del empleado y, en la tienda pública, el del link.
-   Sin token (visitante del ecommerce) se conecta como INVITADO: el backend
-   solo le manda avisos públicos (tarifas de delivery) y el pago de su QR.
-   App reconecta cuando cambia el token (ver syncSocketConnection). */
-const currentToken = () =>
-  useLoginStore.getState().token || usePublicInventoryStore.getState().publicToken || "";
+/* La tienda se conecta como INVITADO: el backend solo le manda avisos
+   públicos (tarifas de delivery, stock, ofertas) y el pago de su QR. */
 
 const socket = io(`${import.meta.env.VITE_API_WITHOUT_API}`, {
   autoConnect: false,
-  auth: (cb) => cb({ token: currentToken() }),
 });
 
 let connectedWith = "";
@@ -20,7 +12,7 @@ const GUEST = "guest";
 
 /* Conecta o reconecta según el token actual (sin token: como invitado) */
 export const syncSocketConnection = () => {
-  const identity = currentToken() || GUEST;
+  const identity = GUEST;
 
   if (identity === connectedWith && (socket.connected || socket.active)) return;
 

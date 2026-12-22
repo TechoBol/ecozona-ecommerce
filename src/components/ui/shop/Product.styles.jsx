@@ -147,7 +147,7 @@ const tagTones = {
   `,
   out: css`
     background: ${colors.text};
-    color: ${colors.onAccent};
+    color: ${colors.surface};
   `,
 };
 

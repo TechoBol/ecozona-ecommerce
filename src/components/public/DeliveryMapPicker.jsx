@@ -41,7 +41,8 @@ const storeIcon = L.divIcon({
   iconAnchor: [8, 8],
 });
 
-const ZONE_COLORS = ["#2E7D32", "#F59E0B", "#F20505", "#6B21A8"];
+// colores de los anillos de entrega (Leaflet necesita el color real, no una variable CSS)
+const ZONE_COLORS = [theme.palette.success, theme.palette.amber, theme.palette.primary, theme.palette.purple];
 
 export default function DeliveryMapPicker({
   open,

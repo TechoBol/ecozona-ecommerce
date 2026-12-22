@@ -3,16 +3,11 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { mutate } from "swr";
 import { GlobalStyle } from "./components/ui/GlobalStyle";
 import AlertHost from "./components/ui/AlertHost";
-import { useLoginStore } from "./components/store/loginStore";
-import { usePublicInventoryStore } from "./components/store/publicInventoryStore";
-import Layout from "./components/layout/Layout";
-import Login from "./pages/Login";
 import ErrorBoundary from "./components/guards/ErrorBoundary";
-import { cerrarSesion } from "./services/CerrarSesion";
 import socket, { syncSocketConnection } from "./services/SocketIOConnection";
 
-/* Cada pantalla se descarga recién cuando se abre: la tienda pública ya no
-   baja todo el panel de administración. */
+/* Tienda en línea (solo clientes; los empleados usan EcoZona).
+   Cada pantalla se descarga recién cuando se abre. */
 const ShopLayout = lazy(() => import("./components/shop/ShopLayout"));
 const ShopHome = lazy(() => import("./pages/shop/ShopHome"));
 const ShopStore = lazy(() => import("./pages/shop/ShopStore"));
@@ -28,19 +23,14 @@ const ShopHelp = lazy(() => import("./pages/shop/ShopHelp"));
 const ShopNotFound = lazy(() => import("./pages/shop/ShopNotFound"));
 const ShopLoginModal = lazy(() => import("./components/public/ShopLoginModal"));
 const ShopProfileModal = lazy(() => import("./components/public/ShopProfileModal"));
-const Inventory = lazy(() => import("./pages/Inventory"));
-const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 
 function App() {
-  const isLoggedIn = useLoginStore((s) => s.isLoggedIn);
-  const token = useLoginStore((s) => s.token);
-  const publicToken = usePublicInventoryStore((s) => s.publicToken);
   const { pathname } = useLocation();
 
-  /* El socket se conecta con el token vigente (empleado o link público) */
+  /* Socket como invitado: avisos públicos (tarifas, stock, ofertas) y el pago del QR */
   useEffect(() => {
     syncSocketConnection();
-  }, [token, publicToken]);
+  }, []);
 
   /* Ecommerce: si en el sistema cambian las tarifas de delivery, se
      actualiza la configuración de la tienda (carrito y mapa se recalculan) */
@@ -96,61 +86,34 @@ function App() {
     };
   }, []);
 
-  useEffect(() => {
-    const onForceLogout = () => cerrarSesion();
-    socket.on("forceLogout", onForceLogout);
-    return () => {
-      socket.off("forceLogout", onForceLogout);
-    };
-  }, []);
-
   return (
     <>
       <GlobalStyle />
       <ErrorBoundary resetKey={pathname}>
         <Suspense fallback={null}>
           <Routes>
-            <Route
-              path="/login"
-              element={isLoggedIn ? <Navigate to="/" /> : <Login />}
-            />
-            <Route path="/product/:id/:token" element={<ProductDetail />} />
-
-            {isLoggedIn && (
-              <Route element={<Layout />}>
-                <Route path="/" element={<Navigate to="/inventory" replace />} />
-                <Route path="/inventory" element={<Inventory />} />
-                <Route path="/product/:id" element={<ProductDetail />} />
-              </Route>
-            )}
-
-            {/* Ecommerce (sin sesión de empleado): todas las páginas comparten
-                encabezado, catálogo, carrito y favoritos (ShopLayout) */}
-            {!isLoggedIn && (
-              <Route element={<ShopLayout />}>
-                <Route path="/" element={<ShopHome />} />
-                <Route path="/tienda" element={<ShopStore />} />
-                <Route path="/ofertas" element={<ShopOffers />} />
-                <Route path="/nuevos" element={<ShopNew />} />
-                <Route path="/marcas" element={<ShopBrands />} />
-                <Route path="/favoritos" element={<ShopFavorites />} />
-                <Route path="/cart" element={<ShopCartPage />} />
-                <Route path="/checkout" element={<Navigate to="/cart" replace />} />
-                <Route path="/pedidos" element={<MyOrders />} />
-                <Route path="/privacidad" element={<ShopPrivacy />} />
-                <Route path="/terminos" element={<ShopTerms />} />
-                <Route path="/contacto" element={<ShopHelp />} />
-                <Route path="/ayuda" element={<Navigate to="/contacto" replace />} />
-                {/* dirección que no existe: se avisa en vez de mandar al inicio */}
-                <Route path="*" element={<ShopNotFound />} />
-              </Route>
-            )}
-
-            {isLoggedIn && <Route path="*" element={<Navigate to="/" />} />}
+            {/* todas las páginas comparten encabezado, catálogo, carrito y favoritos (ShopLayout) */}
+            <Route element={<ShopLayout />}>
+              <Route path="/" element={<ShopHome />} />
+              <Route path="/tienda" element={<ShopStore />} />
+              <Route path="/ofertas" element={<ShopOffers />} />
+              <Route path="/nuevos" element={<ShopNew />} />
+              <Route path="/marcas" element={<ShopBrands />} />
+              <Route path="/favoritos" element={<ShopFavorites />} />
+              <Route path="/cart" element={<ShopCartPage />} />
+              <Route path="/checkout" element={<Navigate to="/cart" replace />} />
+              <Route path="/pedidos" element={<MyOrders />} />
+              <Route path="/privacidad" element={<ShopPrivacy />} />
+              <Route path="/terminos" element={<ShopTerms />} />
+              <Route path="/contacto" element={<ShopHelp />} />
+              <Route path="/ayuda" element={<Navigate to="/contacto" replace />} />
+              {/* dirección que no existe: se avisa en vez de mandar al inicio */}
+              <Route path="*" element={<ShopNotFound />} />
+            </Route>
           </Routes>
           {/* Ingreso y perfil del cliente del ecommerce (shopAuthStore.openLogin / openProfile) */}
-          {!isLoggedIn && <ShopLoginModal />}
-          {!isLoggedIn && <ShopProfileModal />}
+          <ShopLoginModal />
+          <ShopProfileModal />
         </Suspense>
       </ErrorBoundary>
       {/* alertas y toasts de todo el sistema (services/alerts) */}

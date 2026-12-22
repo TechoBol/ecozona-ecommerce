@@ -2,7 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link, Outlet, useLocation, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
 import { SOCIALS } from "./SocialIcons";
 import useSWR, { mutate } from "swr";
-import { ChevronDown, Heart, Menu, Search, ShoppingCart, X } from "lucide-react";
+import { ChevronDown, Heart, Menu, Moon, Search, ShoppingCart, Sun, X } from "lucide-react";
+import { applyColorMode, useColorMode } from "../../utils/colorMode";
 
 import {
   Page,
@@ -15,6 +16,7 @@ import {
   DeliverTo,
   HeaderIcons,
   IconLink,
+  IconButton,
   IconBadge,
   NavRow,
   NavLinks,
@@ -166,6 +168,12 @@ function CategoryMenu({ categories, brands, onPick, onClose }) {
 }
 
 export default function ShopLayout() {
+  // modo claro / oscuro (ver utils/colorMode)
+  const { mode: colorMode, toggle: toggleColorMode } = useColorMode();
+  useEffect(() => {
+    applyColorMode(colorMode);
+  }, [colorMode]);
+
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const navigationType = useNavigationType();
@@ -363,6 +371,14 @@ export default function ShopLayout() {
             </DeliverTo>
 
             <HeaderIcons>
+              <IconButton
+                type="button"
+                onClick={toggleColorMode}
+                aria-label={colorMode === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+                title={colorMode === "dark" ? "Modo claro" : "Modo oscuro"}
+              >
+                {colorMode === "dark" ? <Sun size={22} strokeWidth={1.8} /> : <Moon size={22} strokeWidth={1.8} />}
+              </IconButton>
               <ProfileMenu iconOnly />
               <IconLink to="/favoritos" aria-label={`Favoritos (${favoriteIds.length})`} title="Favoritos">
                 <Heart size={22} strokeWidth={1.8} />

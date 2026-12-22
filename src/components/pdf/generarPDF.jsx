@@ -8,7 +8,7 @@ const hexToRgb = (hex) => {
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 };
 
-const c = theme.colors;
+const c = theme.palette;
 const PRIMARY = hexToRgb(c.primary);
 const PRIMARY_BG = hexToRgb(c.primaryBg);
 const TEXT = hexToRgb(c.text);
