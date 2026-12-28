@@ -1,19 +1,22 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
 import styled from "styled-components";
-import { ImageIcon, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll";
-import { useImageUrl } from "../../hooks/useImageUrl";
 import { colors, radius, media, fonts, pressable, displayType } from "../ui/shop/tokens";
 import { BigPrice, ListPrice, Tag } from "../ui/shop/Product.styles";
+import ShareActions from "./ShareActions";
 import { CartAction, FavoriteButton } from "./ProductCard";
+import ProductGallery from "./ProductGallery";
 import { currency, displayName } from "../../utils/publicStore";
-import { formatDay } from "../../utils/shopCatalog";
+import { formatDay, productPath } from "../../utils/shopCatalog";
 
 /* ── Vista rápida de un producto (al tocar su foto) ──
-   Foto grande, marca y categoría, precio y el mismo botón del carrito de
-   la tarjeta. Se cierra con Esc, la ✕ o tocando afuera. */
+   Fotos (hasta 5: flechas, miniaturas, deslizar o ← →), marca y categoría,
+   precio, el mismo botón del carrito de la tarjeta y el link a su página.
+   Se cierra con Esc, la ✕ o tocando afuera. */
 
 const Backdrop = styled.div`
   position: fixed;
@@ -46,43 +49,6 @@ const Sheet = styled.div`
     grid-template-columns: 1fr;
     border-radius: 24px 24px 0 0;
     max-height: 92dvh;
-  }
-`;
-
-/* La foto se ve entera (no se recorta) y el espacio que sobra a los
-   costados se llena con la misma foto desenfocada, en vez de quedar blanco */
-const PhotoBox = styled.div`
-  position: relative;
-  overflow: hidden;
-  background: ${colors.imagePlaceholder};
-  color: ${colors.textDisabled};
-  min-height: 100%;
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  img[data-fill] {
-    object-fit: cover;
-    filter: blur(28px) saturate(1.2);
-    transform: scale(1.25);
-    opacity: 0.85;
-  }
-  img[data-main] {
-    object-fit: contain;
-  }
-
-  ${media.tablet} {
-    min-height: 0;
-    aspect-ratio: auto;
-    height: min(100vw, 52dvh);
   }
 `;
 
@@ -167,6 +133,34 @@ const FavSlot = styled.div`
   }
 `;
 
+/* "Ver detalles" y "Compartir", en una fila debajo del carrito */
+const MoreActions = styled.div`
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  > div {
+    margin: 0 -8px 0 0;
+  }
+`;
+
+const DetailsLink = styled(Link)`
+  ${pressable}
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: ${colors.text};
+  text-decoration: underline;
+  text-decoration-color: ${colors.border};
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-color: ${colors.text};
+  }
+`;
+
 const OfferTag = styled(Tag)`
   position: static;
   align-self: flex-start;
@@ -174,7 +168,6 @@ const OfferTag = styled(Tag)`
 `;
 
 export default function ProductQuickView({ product, onClose }) {
-  const { url, onError } = useImageUrl(product?.imageUrl);
   const closeRef = useRef(null);
   useLockBodyScroll(Boolean(product));
 
@@ -196,19 +189,11 @@ export default function ProductQuickView({ product, onClose }) {
           <X size={20} />
         </Close>
 
-        <PhotoBox>
+        <ProductGallery product={product} keyboard>
           <FavSlot>
             <FavoriteButton product={product} />
           </FavSlot>
-          {url ? (
-            <>
-              <img data-fill src={url} alt="" aria-hidden="true" />
-              <img data-main src={url} alt={name} onError={onError} />
-            </>
-          ) : (
-            <ImageIcon size={56} strokeWidth={1.2} aria-hidden="true" />
-          )}
-        </PhotoBox>
+        </ProductGallery>
 
         <Info>
           {product.onOffer && <OfferTag $tone="offer">-{Math.round(product.discountPercent)}% en oferta</OfferTag>}
@@ -245,6 +230,12 @@ export default function ProductQuickView({ product, onClose }) {
 
           <div>
             <CartAction product={product} />
+            <MoreActions>
+              <DetailsLink to={productPath(product)} onClick={onClose}>
+                Ver detalles del producto
+              </DetailsLink>
+              <ShareActions product={product} compact />
+            </MoreActions>
           </div>
         </Info>
       </Sheet>

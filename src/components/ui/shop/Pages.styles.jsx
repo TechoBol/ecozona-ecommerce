@@ -161,7 +161,7 @@ export const SideOffer = styled.button`
   em {
     font-style: normal;
     font-size: 30px;
-    font-weight: 700;
+    font-weight: 600;
     color: ${colors.primary};
   }
   small {
@@ -233,7 +233,7 @@ export const FeaturedInfo = styled.div`
     background: ${colors.success};
     color: ${colors.onAccent};
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
   }
@@ -388,7 +388,7 @@ export const Monogram = styled.span`
   color: ${({ $tone }) => ($tone ? colors.onAccent : colors.text)};
   font-family: ${fonts.display};
   font-size: ${({ $size = 64 }) => Math.round($size * 0.38)}px;
-  font-weight: 800;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;

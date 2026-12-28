@@ -7,7 +7,8 @@ import basicSsl from "@vitejs/plugin-basic-ssl";
    Con la dirección pública de la tienda (VITE_FRONT_URL en el .env):
    - en index.html se completan las URL absolutas (vista previa al compartir
      por WhatsApp/Facebook: og:url, og:image, canonical);
-   - al compilar se generan robots.txt y sitemap.xml con las páginas públicas.
+   - al compilar se generan robots.txt y sitemap.xml con las páginas públicas;
+     los productos van en /producto/sitemap.xml, que arma el backend en vivo.
    Las páginas privadas (carrito, pedidos, favoritos, sistema interno) no se
    indexan. */
 const PUBLIC_PAGES = [
@@ -31,7 +32,9 @@ const shopSeo = (siteUrl) => ({
     const robots = [
       "User-agent: *",
       ...PRIVATE_PATHS.map((p) => `Disallow: ${p}`),
-      ...(siteUrl ? ["", `Sitemap: ${siteUrl}/sitemap.xml`] : []),
+      ...(siteUrl
+        ? ["", `Sitemap: ${siteUrl}/sitemap.xml`, `Sitemap: ${siteUrl}/producto/sitemap.xml`]
+        : []),
       "",
     ].join("\n");
     this.emitFile({ type: "asset", fileName: "robots.txt", source: robots });

@@ -15,7 +15,6 @@ import { useDocumentTitle } from "../../hooks/useDocumentTitle";
    lleva a la tienda filtrada por esa marca. */
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-const TONES = ["red", "dark", null];
 
 const initials = (label) =>
   label
@@ -82,9 +81,9 @@ export default function ShopBrands() {
                   <h2>Las más elegidas</h2>
                 </SectionHead>
                 <FeaturedBrands>
-                  {top.map((b, i) => (
+                  {top.map((b) => (
                     <BrandFeature key={b.name} to={brandUrl(b)}>
-                      <Monogram $tone={TONES[i]}>{initials(b.label)}</Monogram>
+                      <Monogram>{initials(b.label)}</Monogram>
                       <strong>{b.label}</strong>
                       {b.categories.length > 0 && <p>{b.categories.join(", ")}</p>}
                       <small>Ver {productsLabel(b.count)}</small>

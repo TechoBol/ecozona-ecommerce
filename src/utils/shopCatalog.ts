@@ -104,3 +104,15 @@ export const matchesSearch = (p: any, term: string) => {
 
 export const formatDay = (ms: number) =>
   new Intl.DateTimeFormat("es-BO", { day: "numeric", month: "long" }).format(new Date(ms));
+
+/* ── Página de cada producto: /producto/taza-de-ceramica-verde-123 ──
+   El nombre va en la URL para que se entienda al compartirla y para Google;
+   el número del final (el id) es lo único que se usa para encontrarlo, así
+   el link sigue andando aunque se cambie el nombre del producto. */
+export const productPath = (p: { id: number; name?: string }) =>
+  `/producto/${slug(p.name) || "producto"}-${p.id}`;
+
+export const productIdFromSlug = (value?: string) => {
+  const match = /(\d+)$/.exec(value || "");
+  return match ? Number(match[1]) : null;
+};

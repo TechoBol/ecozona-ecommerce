@@ -1,5 +1,5 @@
 import styled, { css, keyframes } from "styled-components";
-import { colors, radius, media, fonts, pressable, card, primaryButton } from "./tokens";
+import { colors, media, fonts, pressable, card, inkButton } from "./tokens";
 
 /* ── Tarjeta de producto (todas las páginas de la tienda) ──
    Foto con corazón arriba a la derecha y etiqueta (-X% / Nuevo) a la
@@ -105,12 +105,15 @@ export const Heart = styled.button`
   border: none;
   border-radius: 50%;
   background: ${colors.surface};
-  color: ${colors.primary};
+  color: ${({ $on }) => ($on ? colors.primary : colors.textSecondary)};
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px ${colors.shadow};
+  transition: color 0.15s;
 
+  &:hover {
+    color: ${({ $on }) => ($on ? colors.primary : colors.text)};
+  }
   svg {
     fill: ${({ $on }) => ($on ? colors.primary : "none")};
   }
@@ -142,8 +145,8 @@ const tagTones = {
     color: ${colors.onAccent};
   `,
   new: css`
-    background: ${colors.success};
-    color: ${colors.onAccent};
+    background: ${colors.surface};
+    color: ${colors.text};
   `,
   out: css`
     background: ${colors.text};
@@ -156,11 +159,11 @@ export const Tag = styled.span`
   top: 12px;
   left: 12px;
   z-index: 1;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: ${radius.pill};
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 8px;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   ${({ $tone }) => tagTones[$tone] || tagTones.offer}
@@ -185,6 +188,20 @@ export const Name = styled.h3`
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 2.6em;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:focus-visible {
+    outline: 2px solid ${colors.text};
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
   ${media.tablet} {
     font-size: 13.5px;
@@ -232,7 +249,7 @@ export const Meta = styled.small`
 `;
 
 export const AddButton = styled.button`
-  ${primaryButton}
+  ${inkButton}
   width: 100%;
   height: 44px;
   margin-top: 8px;
@@ -249,7 +266,7 @@ export const AddButton = styled.button`
 export const Stepper = styled.div`
   height: 44px;
   margin-top: 8px;
-  border: 1.5px solid ${colors.primary};
+  border: 1.5px solid ${colors.text};
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -267,13 +284,13 @@ export const Stepper = styled.div`
     height: 100%;
     border: none;
     background: none;
-    color: ${colors.primary};
+    color: ${colors.text};
     display: flex;
     align-items: center;
     justify-content: center;
   }
   button:hover {
-    background: ${colors.primaryBg};
+    background: ${colors.surfaceHover};
   }
 
   ${media.tablet} {

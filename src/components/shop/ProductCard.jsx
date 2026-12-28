@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Heart as HeartIcon, ImageIcon, Minus, Plus } from "lucide-react";
 
 import {
@@ -17,7 +18,7 @@ import {
 import { useShop } from "./ShopContext";
 import { useImageUrl } from "../../hooks/useImageUrl";
 import { currency, displayName } from "../../utils/publicStore";
-import { formatDay } from "../../utils/shopCatalog";
+import { formatDay, productPath } from "../../utils/shopCatalog";
 
 /* ── Tarjeta de producto ──
    meta: qué mostrar debajo del precio:
@@ -109,7 +110,9 @@ export default function ProductCard({ product, meta = "stock", showNew = false }
         </PhotoButton>
       </Photo>
 
-      <Name title={name}>{name}</Name>
+      <Name title={name}>
+        <Link to={productPath(product)}>{name}</Link>
+      </Name>
       <PriceRow>
         <Price $offer={product.onOffer}>{currency(product.finalPrice)}</Price>
         {product.onOffer && <ListPrice aria-label={`antes ${currency(product.listPrice)}`}>{currency(product.listPrice)}</ListPrice>}

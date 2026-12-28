@@ -215,7 +215,7 @@ export const OfferStrip = styled.a`
     flex-shrink: 0;
     height: 42px;
     padding: 0 20px;
-    border-radius: 999px;
+    border-radius: 12px;
     background: ${colors.primary};
     display: flex;
     align-items: center;

@@ -64,7 +64,7 @@ function FeaturedBanner({ offer, count, onPick }) {
       </div>
       {url && (
         <OfferPhoto>
-          <img src={url} alt="" onError={onError} />
+          <img src={url} alt="" loading="lazy" decoding="async" onError={onError} />
         </OfferPhoto>
       )}
     </FeaturedOffer>
