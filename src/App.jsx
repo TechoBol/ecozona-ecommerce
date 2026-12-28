@@ -11,6 +11,7 @@ import socket, { syncSocketConnection } from "./services/SocketIOConnection";
 const ShopLayout = lazy(() => import("./components/shop/ShopLayout"));
 const ShopHome = lazy(() => import("./pages/shop/ShopHome"));
 const ShopStore = lazy(() => import("./pages/shop/ShopStore"));
+const ShopProduct = lazy(() => import("./pages/shop/ShopProduct"));
 const ShopOffers = lazy(() => import("./pages/shop/ShopOffers"));
 const ShopNew = lazy(() => import("./pages/shop/ShopNew"));
 const ShopBrands = lazy(() => import("./pages/shop/ShopBrands"));
@@ -96,6 +97,7 @@ function App() {
             <Route element={<ShopLayout />}>
               <Route path="/" element={<ShopHome />} />
               <Route path="/tienda" element={<ShopStore />} />
+              <Route path="/producto/:slug" element={<ShopProduct />} />
               <Route path="/ofertas" element={<ShopOffers />} />
               <Route path="/nuevos" element={<ShopNew />} />
               <Route path="/marcas" element={<ShopBrands />} />

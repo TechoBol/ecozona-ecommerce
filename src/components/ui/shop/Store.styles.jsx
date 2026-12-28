@@ -323,10 +323,10 @@ export const Pager = styled.nav`
     justify-content: center;
   }
   button[aria-current="page"] {
-    background: ${colors.primary};
-    border-color: ${colors.primary};
-    color: ${colors.onAccent};
-    font-weight: 700;
+    background: ${colors.text};
+    border-color: ${colors.text};
+    color: ${colors.surface};
+    font-weight: 600;
   }
   button:disabled {
     opacity: 0.4;

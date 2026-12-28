@@ -67,7 +67,7 @@ function CartLine({ item, product }) {
   return (
     <Line $out={item.soldOut}>
       <LineThumb>
-        {url ? <img src={url} alt="" onError={onError} /> : <ImageIcon size={24} strokeWidth={1.5} aria-hidden="true" />}
+        {url ? <img src={url} alt="" loading="lazy" decoding="async" onError={onError} /> : <ImageIcon size={24} strokeWidth={1.5} aria-hidden="true" />}
       </LineThumb>
       <LineInfo>
         {category && <small>{category}</small>}

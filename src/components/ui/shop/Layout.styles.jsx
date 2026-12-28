@@ -100,7 +100,7 @@ export const SearchForm = styled.form`
   display: flex;
   align-items: stretch;
   border: 1.5px solid ${colors.border};
-  border-radius: ${radius.pill};
+  border-radius: 12px;
   background: ${colors.surface};
   overflow: hidden;
   transition: border-color 0.15s;
@@ -155,18 +155,19 @@ export const SearchClear = styled.button`
 
 export const SearchSubmit = styled.button`
   ${pressable}
-  width: 64px;
+  width: 56px;
   flex-shrink: 0;
   border: none;
-  background: ${colors.primary};
-  color: ${colors.onAccent};
+  background: none;
+  color: ${colors.textSecondary};
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s;
+  transition: color 0.15s, background-color 0.15s;
 
   &:hover {
-    background: ${colors.primaryHover};
+    color: ${colors.text};
+    background: ${colors.surfaceHover};
   }
 
   ${media.tablet} {
@@ -276,7 +277,7 @@ export const IconBadge = styled.span`
   background: ${colors.primary};
   color: ${colors.onAccent};
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -313,9 +314,14 @@ export const NavLinks = styled.div`
 `;
 
 export const CategoriesButton = styled.button`
-  ${primaryButton}
-  height: 46px;
-  padding: 0 20px;
+  ${secondaryButton}
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid ${colors.border};
+  &:hover:not(:disabled) {
+    background: ${colors.surfaceHover};
+    color: ${colors.text};
+  }
   flex-shrink: 0;
   margin-right: 12px;
 
@@ -355,7 +361,7 @@ export const NavLink = styled(RouterNavLink)`
   }
 
   &.active {
-    color: ${colors.primary};
+    color: ${colors.text};
     font-weight: 600;
   }
   &.active::after {
@@ -504,10 +510,17 @@ export const SectionHead = styled.div`
 
 export const TextLink = styled(Link)`
   ${pressable}
-  color: ${colors.primary};
+  color: ${colors.text};
   font-size: 14.5px;
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: ${colors.border};
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+
+  &:hover {
+    text-decoration-color: ${colors.text};
+  }
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -701,7 +714,7 @@ export const EmptyCard = styled.div`
     height: 96px;
     border-radius: 50%;
     background: ${colors.imagePlaceholder};
-    color: ${colors.primary};
+    color: ${colors.textSecondary};
     display: flex;
     align-items: center;
     justify-content: center;
@@ -779,7 +792,7 @@ export const Footer = styled.footer`
   nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
+    gap: 8px 24px;
   }
   a {
     color: inherit;
@@ -809,8 +822,8 @@ export const FooterSocial = styled.nav`
     transition: color 0.15s, border-color 0.15s;
   }
   a:hover {
-    color: ${colors.primary};
-    border-color: ${colors.primary};
+    color: ${colors.text};
+    border-color: ${colors.text};
   }
   a:focus-visible {
     outline: 2px solid ${colors.text};

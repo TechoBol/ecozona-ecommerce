@@ -193,15 +193,16 @@ export const Channel = styled.a`
     gap: 14px;
     padding: 16px 18px;
     border-radius: ${radius.lg};
-    border: 1px solid ${({ $main }) => ($main ? colors.primary : colors.border)};
-    background: ${({ $main }) => ($main ? colors.primary : colors.surface)};
-    color: ${({ $main }) => ($main ? colors.onAccent : colors.text)};
+    border: 1px solid ${({ $main }) => ($main ? colors.text : colors.border)};
+    background: ${colors.surface};
+    color: ${colors.text};
     font-weight: 400;
     text-decoration: none;
-    transition: border-color 0.15s, background 0.15s, filter 0.15s;
+    transition: border-color 0.15s, background-color 0.15s;
   }
   &&:hover {
-    ${({ $main }) => ($main ? "filter: brightness(0.93);" : `border-color: ${colors.text};`)}
+    border-color: ${colors.text};
+    background: ${colors.surfaceHover};
   }
   &&:focus-visible {
     outline: 2px solid ${colors.text};
@@ -211,7 +212,7 @@ export const Channel = styled.a`
   > svg {
     flex-shrink: 0;
     margin-top: 2px;
-    color: ${({ $main }) => ($main ? colors.onAccent : colors.primary)};
+    color: ${({ $main }) => ($main ? colors.primary : colors.textSecondary)};
   }
   > span {
     display: flex;

@@ -86,7 +86,7 @@ export default function ShopHelp() {
                 <span>
                   <strong>WhatsApp</strong>
                   <span>{BUSINESS.phone}</span>
-                  <small>Lo más rápido: consultas, precios y pedidos.</small>
+                  <small>Lo más rápido para consultas, precios y pedidos</small>
                 </span>
               </Channel>
               <Channel href={`tel:${BUSINESS.phone.replace(/\s/g, "")}`}>
@@ -94,7 +94,7 @@ export default function ShopHelp() {
                 <span>
                   <strong>Llámanos</strong>
                   <span>{BUSINESS.phone}</span>
-                  <small>En horario de atención.</small>
+                  <small>En horario de atención</small>
                 </span>
               </Channel>
               <Channel href={`mailto:${BUSINESS.email}`}>
@@ -102,7 +102,7 @@ export default function ShopHelp() {
                 <span>
                   <strong>Correo</strong>
                   <span>{BUSINESS.email}</span>
-                  <small>Consultas generales y cotizaciones.</small>
+                  <small>Consultas generales y cotizaciones</small>
                 </span>
               </Channel>
               <Channel href={supportMailLink("Necesito ayuda con mi pedido")}>
@@ -110,7 +110,7 @@ export default function ShopHelp() {
                 <span>
                   <strong>Soporte de pedidos</strong>
                   <span>{BUSINESS.supportEmail}</span>
-                  <small>Pagos, cancelaciones, cambios y devoluciones.</small>
+                  <small>Pagos, cancelaciones, cambios y devoluciones</small>
                 </span>
               </Channel>
               <Channel href={BUSINESS.mapUrl} target="_blank" rel="noreferrer" $wide>
@@ -118,7 +118,8 @@ export default function ShopHelp() {
                 <span>
                   <strong>Visítanos</strong>
                   <span>{BUSINESS.address}</span>
-                  <small>{hours} · Ver en el mapa</small>
+                  <small>{hours}</small>
+                  <small>Ver en el mapa</small>
                 </span>
               </Channel>
             </ContactGrid>
@@ -143,7 +144,7 @@ export default function ShopHelp() {
 
           <FaqIntro>
             <h2>Preguntas frecuentes</h2>
-            <p>Qué hacer si algo salió mal con tu compra.</p>
+            <p>Qué hacer si algo salió mal con tu compra</p>
           </FaqIntro>
 
           <section id="antes">

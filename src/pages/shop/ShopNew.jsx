@@ -29,7 +29,7 @@ function Featured({ product }) {
   return (
     <FeaturedNew>
       <FeaturedPhoto type="button" aria-label={`Ver ${name}`} onClick={() => openViewer(product.id)}>
-        {url ? <img src={url} alt="" onError={onError} /> : <ImageIcon size={56} strokeWidth={1.2} aria-hidden="true" />}
+        {url ? <img src={url} alt="" loading="lazy" decoding="async" onError={onError} /> : <ImageIcon size={56} strokeWidth={1.2} aria-hidden="true" />}
       </FeaturedPhoto>
       <FeaturedInfo>
         <span>{product.isNew ? "Recién llegado" : "Lo más reciente"}</span>

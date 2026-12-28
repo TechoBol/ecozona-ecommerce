@@ -13,15 +13,16 @@
    Las páginas vistas se cuentan solas (también al navegar dentro de la
    tienda). Eventos: "Agregar al carrito", "Iniciar pago", "Compra". */
 
-const env = import.meta.env;
-const UMAMI_ID = String(env.VITE_UMAMI_WEBSITE_ID || "").trim();
-const UMAMI_SRC = String(env.VITE_UMAMI_SRC || "https://cloud.umami.is/script.js").trim();
-const PLAUSIBLE_DOMAIN = String(env.VITE_ANALYTICS_DOMAIN || "").trim();
-const PLAUSIBLE_SRC = String(env.VITE_ANALYTICS_SRC || "https://plausible.io/js/script.js").trim();
+// cada variable por su nombre: con `import.meta.env` entero, Vite metería en
+// el código público TODAS las variables VITE_ del .env
+const UMAMI_ID = String(import.meta.env.VITE_UMAMI_WEBSITE_ID || "").trim();
+const UMAMI_SRC = String(import.meta.env.VITE_UMAMI_SRC || "https://cloud.umami.is/script.js").trim();
+const PLAUSIBLE_DOMAIN = String(import.meta.env.VITE_ANALYTICS_DOMAIN || "").trim();
+const PLAUSIBLE_SRC = String(import.meta.env.VITE_ANALYTICS_SRC || "https://plausible.io/js/script.js").trim();
 
 const SITE_HOST = (() => {
   try {
-    const host = new URL(String(env.VITE_FRONT_URL || "")).hostname.replace(/^www\./, "");
+    const host = new URL(String(import.meta.env.VITE_FRONT_URL || "")).hostname.replace(/^www\./, "");
     return host && !/^\d+\.\d+\.\d+\.\d+$/.test(host) && host !== "localhost" ? `${host},www.${host}` : "";
   } catch {
     return "";

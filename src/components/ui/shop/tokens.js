@@ -54,19 +54,23 @@ export const card = css`
 /* Títulos con serif */
 export const displayType = css`
   font-family: ${fonts.display};
-  font-weight: 700;
+  font-weight: 600;
   font-optical-sizing: auto;
   letter-spacing: -0.01em;
   color: ${colors.text};
 `;
 
-/* Botón principal (rojo) y secundario (borde negro), en píldora */
+/* Radio por tamaño: controles 12, tarjetas 16, paneles 20.
+   Píldora solo para chips y etiquetas chicas. */
+export const controlRadius = "12px";
+
+/* Botón principal (rojo): una sola acción por pantalla */
 export const primaryButton = css`
   ${pressable}
   height: 48px;
   padding: 0 24px;
   border: none;
-  border-radius: ${radius.pill};
+  border-radius: ${controlRadius};
   background: ${colors.primary};
   color: ${colors.onAccent};
   font-size: 15px;
@@ -77,7 +81,7 @@ export const primaryButton = css`
   gap: 8px;
   white-space: nowrap;
   text-decoration: none;
-  transition: background 0.15s;
+  transition: background-color 0.15s;
 
   &:hover:not(:disabled) {
     background: ${colors.primaryHover};
@@ -92,7 +96,7 @@ export const secondaryButton = css`
   height: 48px;
   padding: 0 24px;
   border: 1.5px solid ${colors.text};
-  border-radius: ${radius.pill};
+  border-radius: ${controlRadius};
   background: ${colors.surface};
   color: ${colors.text};
   font-size: 15px;
@@ -108,6 +112,34 @@ export const secondaryButton = css`
   &:hover:not(:disabled) {
     background: ${colors.text};
     color: ${colors.surface};
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+`;
+
+/* Botón de tinta (negro; blanco en modo oscuro): acciones que se repiten,
+   como "Agregar al carrito" en cada tarjeta, para que el rojo no compita */
+export const inkButton = css`
+  ${pressable}
+  height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: ${controlRadius};
+  background: ${colors.text};
+  color: ${colors.surface};
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.15s;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, ${colors.text} 82%, ${colors.surface});
   }
   &:disabled {
     opacity: 0.5;

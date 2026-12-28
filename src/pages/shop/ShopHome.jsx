@@ -172,7 +172,7 @@ export default function ShopHome() {
             <SectionHead>
               <h2>Más vendidos</h2>
               <TextLink to="/tienda?orden=vendidos">
-                Ver todo <ArrowRight size={16} aria-hidden="true" />
+                Ver todo
               </TextLink>
             </SectionHead>
             <ProductGrid>

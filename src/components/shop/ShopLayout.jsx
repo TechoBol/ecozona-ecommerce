@@ -420,7 +420,7 @@ export default function ShopLayout() {
 
         <Footer>
           <div>
-            <span>© {new Date().getFullYear()} Todos los derechos reservados Ecozona </span>
+            <span>© {new Date().getFullYear()} EcoZona</span>
             {SOCIALS.length > 0 && (
               <FooterSocial aria-label="Redes sociales">
                 <span>Síguenos</span>
@@ -433,9 +433,7 @@ export default function ShopLayout() {
             )}
             <nav aria-label="Contacto e información legal">
               <Link to="/contacto">Contacto y ayuda</Link>
-              <span>|</span>
               <Link to="/terminos">Términos y condiciones</Link>
-              <span>|</span>
               <Link to="/privacidad">Política de privacidad</Link>
             </nav>
           </div>
