@@ -137,8 +137,12 @@ export const getDeliveryQuote = (latitude: number, longitude: number, locationId
 
 /* ── Cuenta del cliente: ingreso con código al correo + "Mis pedidos" ── */
 
-export const requestLoginCode = (email: string): Promise<{ resendInSeconds: number; expiresInMinutes: number }> =>
-  postJson("/auth/request-code", { email });
+// captcha: token de Cloudflare Turnstile (null si no está configurado)
+export const requestLoginCode = (
+  email: string,
+  captcha: string | null = null,
+): Promise<{ resendInSeconds: number; expiresInMinutes: number }> =>
+  postJson("/auth/request-code", { email, ...(captcha ? { captcha } : {}) });
 
 export const verifyLoginCode = (email: string, code: string): Promise<{ token: string; account: ShopAccount }> =>
   postJson("/auth/verify", { email, code });

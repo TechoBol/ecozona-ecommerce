@@ -17,6 +17,20 @@ export const GlobalStyle = createGlobalStyle`
     ${cssVars(darkColors)}
   }
 
+  /* onda del cambio de modo (utils/colorMode): se anima solo la foto nueva,
+     encima de la vieja, sin el fundido que el navegador pone por defecto */
+  :root.ez-wave::view-transition-old(root),
+  :root.ez-wave::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root.ez-wave::view-transition-old(root) {
+    z-index: 1;
+  }
+  :root.ez-wave::view-transition-new(root) {
+    z-index: 2;
+  }
+
   /* mapa de entrega en oscuro: se oscurecen solo las calles, no los marcadores */
   :root[data-theme="dark"] .leaflet-tile-pane {
     filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
