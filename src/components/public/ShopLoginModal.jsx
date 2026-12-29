@@ -19,6 +19,7 @@ import { PayButton } from "../ui/PublicStore.styles";
 import { CodeInput, LegalNote, LoginError, LoginForm, LoginLead, LoginLinks, TextLink } from "../ui/ShopAccount.styles";
 import { useShopAuthStore } from "../store/shopAuthStore";
 import { requestLoginCode, verifyLoginCode } from "../../services/shopService";
+import Captcha from "./Captcha";
 import { successToast } from "../../services/toasts";
 
 /* ── Ingresar a la tienda con un código al correo ──
@@ -59,6 +60,7 @@ export default function ShopLoginModal() {
   const emailRef = useRef(null);
   const codeRef = useRef(null);
   const submitRef = useRef(null);
+  const captchaRef = useRef(null);
   // correo y código que trajo el enlace del correo (se usan al abrir)
   const linkRef = useRef(null);
 
@@ -130,7 +132,8 @@ export default function ShopLoginModal() {
     setBusy(true);
     setError(null);
     try {
-      const { resendInSeconds } = await requestLoginCode(cleanEmail);
+      const captcha = await captchaRef.current?.getToken();
+      const { resendInSeconds } = await requestLoginCode(cleanEmail, captcha ?? null);
       setResendIn(resendInSeconds || 60);
       setCode("");
       setStep("code");
@@ -296,6 +299,8 @@ export default function ShopLoginModal() {
                 </LoginLinks>
               </>
             )}
+            {/* fuera de los pasos: sigue montado para "Reenviar código" */}
+            <Captcha ref={captchaRef} />
           </LoginForm>
         </DialogBody>
       </Dialog>
