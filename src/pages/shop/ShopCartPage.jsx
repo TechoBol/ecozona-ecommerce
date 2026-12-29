@@ -39,6 +39,9 @@ import { useShopDelivery } from "../../hooks/useShopDelivery";
 import { useShopCartStore, availableItems, cartUnits, cartTotal } from "../../components/store/shopCartStore";
 import { useShopAuthStore } from "../../components/store/shopAuthStore";
 import OrderDone from "../../components/public/OrderDone";
+import CartCouponBox from "../../components/shop/CartCouponBox";
+import { useCartCoupon } from "../../hooks/useCartCoupon";
+import { useShopCouponsStore } from "../../components/store/shopCouponsStore";
 import PublicQrSheet from "../../components/modals/PublicQrSheet";
 import DeliveryMapPicker from "../../components/public/DeliveryMapPicker";
 import { generarPDF } from "../../components/pdf/generarPDF";
@@ -180,7 +183,18 @@ export default function ShopCartPage() {
 
   const units = cartUnits(allItems);
   const productsTotal = cartTotal(allItems);
-  const total = Math.round((productsTotal + (isDelivery ? deliveryFee : 0)) * 100) / 100;
+  const shippingFee = isDelivery && covered ? deliveryFee : 0;
+
+  // cupón: se calcula con los precios de oferta (se suma a las ofertas)
+  const couponLines = useMemo(
+    () => items.map((i) => ({ price: i.finalPrice, quantity: i.quantity, category: productById.get(i.id)?.category ?? null })),
+    [items, productById],
+  );
+  const applied = useCartCoupon(couponLines, shippingFee);
+  const couponCut = applied.problem ? 0 : applied.amount;
+  const couponGrantId = applied.coupon && !applied.problem ? applied.coupon.id : null;
+
+  const total = Math.round((productsTotal + (isDelivery ? deliveryFee : 0) - couponCut) * 100) / 100;
   const storeName = location?.name;
 
   // sugerencias: de las mismas categorías, que no estén en el carrito
@@ -239,7 +253,7 @@ export default function ShopCartPage() {
      cambie (p. ej. baja el stock por esta misma compra), el pedido, el total
      y el recibo son los del QR. */
   const [checkout, setCheckout] = useState(null);
-  const pay = checkout ?? { items, total, productsTotal, units, deliveryPayload };
+  const pay = checkout ?? { items, total, productsTotal, units, deliveryPayload, couponGrantId };
 
   const qrApi = useMemo(
     () =>
@@ -249,6 +263,7 @@ export default function ShopCartPage() {
             pay.items.map((i) => ({ productId: i.id, quantity: i.quantity })),
             pay.total,
             pay.deliveryPayload,
+            pay.couponGrantId,
           )
         : null,
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -257,7 +272,7 @@ export default function ShopCartPage() {
 
   const startCheckout = () => {
     setPaying(true);
-    setCheckout({ items, total, productsTotal, units, deliveryPayload });
+    setCheckout({ items, total, productsTotal, units, deliveryPayload, couponGrantId });
   };
   const endCheckout = () => {
     setPaying(false);
@@ -301,6 +316,8 @@ export default function ShopCartPage() {
       customerAddress: "",
       customerNote: customerNote.trim(),
       delivery: pay.deliveryPayload,
+      // solo lo usa el modo de prueba: con QR, el backend toma el cupón del pedido guardado
+      ...(pay.couponGrantId ? { couponGrantId: pay.couponGrantId } : {}),
     };
 
     let sale;
@@ -336,6 +353,11 @@ export default function ShopCartPage() {
     });
     track("Compra", { entrega: isDelivery ? "Domicilio" : "Retiro", total: String(Number(sale.total ?? pay.total)) });
     clearPurchased(lines.map((i) => i.id));
+    if (pay.couponGrantId) {
+      // el cupón ya se usó: deja de estar elegido y "Mis cupones" se actualiza
+      useShopCouponsStore.getState().select(null);
+      useShopCouponsStore.getState().load();
+    }
     setShowQr(false);
     setPaying(false);
     setCheckout(null);
@@ -370,6 +392,7 @@ export default function ShopCartPage() {
     setShowQr(false);
     endCheckout();
     reloadProducts(); // por si el QR falló porque cambió un precio o el stock
+    useShopCouponsStore.getState().load(); // o porque el cupón ya no vale
   };
 
   const crumbs = (
@@ -596,6 +619,13 @@ export default function ShopCartPage() {
             <span>Envío</span>
             <span>{isDelivery ? (covered ? currency(deliveryFee) : "Marca tu dirección") : "Gratis"}</span>
           </Row>
+          {couponCut > 0 && (
+            <Row $muted>
+              <span>Cupón</span>
+              <span>−{currency(couponCut)}</span>
+            </Row>
+          )}
+          <CartCouponBox lines={couponLines} deliveryFee={shippingFee} applied={applied} />
           <TotalRow>
             <span>Total</span>
             <strong>{currency(total)}</strong>

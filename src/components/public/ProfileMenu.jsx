@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 import { useLocation, useNavigate } from "react-router-dom";
-import { LogOut, Package, UserRound, UserRoundPen } from "lucide-react";
+import { LogOut, Package, Ticket, UserRound, UserRoundPen } from "lucide-react";
 
 import {
   AccountButton,
@@ -14,6 +14,7 @@ import {
 } from "../ui/ShopAccount.styles";
 import { useShopAuthStore } from "../store/shopAuthStore";
 import { useShopFavoritesStore } from "../store/shopFavoritesStore";
+import { useShopCouponsStore } from "../store/shopCouponsStore";
 import { getMyAccount } from "../../services/shopService";
 import { successToast } from "../../services/toasts";
 
@@ -101,8 +102,9 @@ export default function ProfileMenu({ iconOnly = false }) {
     setOpen(false);
     logout();
     useShopFavoritesStore.getState().resetAfterLogout();
+    useShopCouponsStore.getState().reset();
     successToast("Sesión cerrada");
-    if (pathname === "/pedidos") navigate("/");
+    if (pathname === "/pedidos" || pathname === "/cupones") navigate("/");
   };
 
   return (
@@ -128,6 +130,17 @@ export default function ProfileMenu({ iconOnly = false }) {
           <ProfileItem type="button" role="menuitem" onClick={goToOrders}>
             <Package size={18} aria-hidden="true" />
             Mis pedidos
+          </ProfileItem>
+          <ProfileItem
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              navigate("/cupones");
+            }}
+          >
+            <Ticket size={18} aria-hidden="true" />
+            Mis cupones
           </ProfileItem>
           <ProfileItem
             type="button"
