@@ -21,7 +21,7 @@ const PUBLIC_PAGES = [
   { path: "/terminos", priority: "0.2", changefreq: "yearly" },
   { path: "/privacidad", priority: "0.2", changefreq: "yearly" },
 ];
-const PRIVATE_PATHS = ["/cart", "/checkout", "/pedidos", "/favoritos", "/login", "/inventory", "/product/"];
+const PRIVATE_PATHS = ["/cart", "/checkout", "/pedidos", "/cupones", "/favoritos", "/login", "/inventory", "/product/"];
 
 const shopSeo = (siteUrl) => ({
   name: "ecozona-shop-seo",

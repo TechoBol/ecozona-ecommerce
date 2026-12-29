@@ -12,6 +12,7 @@ const ShopLayout = lazy(() => import("./components/shop/ShopLayout"));
 const ShopHome = lazy(() => import("./pages/shop/ShopHome"));
 const ShopStore = lazy(() => import("./pages/shop/ShopStore"));
 const ShopProduct = lazy(() => import("./pages/shop/ShopProduct"));
+const ShopCoupons = lazy(() => import("./pages/shop/ShopCoupons"));
 const ShopOffers = lazy(() => import("./pages/shop/ShopOffers"));
 const ShopNew = lazy(() => import("./pages/shop/ShopNew"));
 const ShopBrands = lazy(() => import("./pages/shop/ShopBrands"));
@@ -105,6 +106,7 @@ function App() {
               <Route path="/cart" element={<ShopCartPage />} />
               <Route path="/checkout" element={<Navigate to="/cart" replace />} />
               <Route path="/pedidos" element={<MyOrders />} />
+              <Route path="/cupones" element={<ShopCoupons />} />
               <Route path="/privacidad" element={<ShopPrivacy />} />
               <Route path="/terminos" element={<ShopTerms />} />
               <Route path="/contacto" element={<ShopHelp />} />

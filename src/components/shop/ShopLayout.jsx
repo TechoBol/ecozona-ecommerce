@@ -38,6 +38,7 @@ import { getShopConfig, getShopOffers, getShopProducts } from "../../services/sh
 import { useShopCartStore, cartUnits, cartTotal } from "../store/shopCartStore";
 import { useShopFavoritesStore } from "../store/shopFavoritesStore";
 import { useShopAuthStore } from "../store/shopAuthStore";
+import CouponNudge from "./CouponNudge";
 import { notificationToast } from "../../services/toasts";
 import { currency, unitsLabel } from "../../utils/publicStore";
 import { buildBrands, buildCategories, enrichProducts } from "../../utils/shopCatalog";
@@ -449,6 +450,8 @@ export default function ShopLayout() {
             <b>Ver carrito</b>
           </CartBar>
         )}
+
+        <CouponNudge raised={showCartBar} />
 
         <ProductQuickView product={viewerProduct} onClose={closeViewer} />
 

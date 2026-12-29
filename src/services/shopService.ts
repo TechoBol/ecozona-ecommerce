@@ -71,6 +71,7 @@ export const createShopQrApi = (
   products: ShopOrderLine[],
   expectedTotal: number,
   delivery: ShopDeliveryPayload,
+  couponGrantId: number | null = null,
 ) => ({
   /* order: datos del cliente; con ellos el servidor registra la venta
      apenas el banco confirma, aunque el cliente cierre la página */
@@ -80,6 +81,7 @@ export const createShopQrApi = (
       products,
       expectedTotal,
       delivery,
+      ...(couponGrantId ? { couponGrantId } : {}),
       ...(code ? { code } : {}),
       ...(order ? { order } : {}),
     }),
@@ -238,3 +240,30 @@ export const mergeMyFavorites = async (productIds: number[]): Promise<number[]> 
   (await sendJson("POST", "/me/favorites/merge", { productIds }))?.productIds ?? [];
 export const addMyFavorite = (productId: number) => sendJson("PUT", `/me/favorites/${productId}`);
 export const removeMyFavorite = (productId: number) => sendJson("DELETE", `/me/favorites/${productId}`);
+
+/* ── Cupones (con cuenta) ──
+   El premio de una raspadita lo sortea el backend al rasparla; aquí solo se
+   muestra. El descuento también lo vuelve a calcular el backend al pagar. */
+export type CouponKind = "PERCENT" | "AMOUNT" | "FREE_SHIPPING";
+export type ShopCoupon = {
+  id: number;
+  status: "scratch" | "available" | "used" | "expired" | "empty";
+  title: string;
+  description: string | null;
+  mode: "CODE" | "SCRATCH";
+  code: string | null;
+  kind: CouponKind | null;
+  value: number | null;
+  maxDiscount: number | null;
+  label: string | null;
+  minPurchase: number;
+  categories: string[];
+  expiresAt: string;
+  usedAt: string | null;
+};
+export type CouponCampaign = { id: number; title: string; description: string | null; endsAt: string };
+
+export const getMyCoupons = async (): Promise<ShopCoupon[]> => (await getJson("/me/coupons")) || [];
+export const scratchMyCoupon = (id: number): Promise<ShopCoupon> => sendJson("POST", `/me/coupons/${id}/scratch`);
+export const redeemCouponCode = (code: string): Promise<ShopCoupon> => sendJson("POST", "/me/coupons/redeem", { code });
+export const getCouponCampaigns = async (): Promise<CouponCampaign[]> => (await getJson("/coupon-campaigns")) || [];
